@@ -1,0 +1,17 @@
+/* Print styles: simplify layout, ensure legibility */
+@media print {
+  :root { --bg-0:#fff; --bg-1:#fff; --fg:#000; --mute:#333; --accent:#000; }
+  body { background:#fff; color:#000; font: 12pt/1.4 Inter, Arial, sans-serif; }
+  .masthead, nav.nav, .corner-layer, .parallax-layers, .bp-tag, .nav-indicator { display:none !important; }
+  .wrap { padding: 0 !important; }
+  .hero { padding: 24pt 0 12pt !important; }
+  .hero-cta, .actions { display:none !important; }
+  video, .grain, .hud { display:none !important; }
+  .media-shell { aspect-ratio:auto; height:auto; box-shadow:none !important; border:1pt solid #000; }
+  .media-shell video, .media-shell img, .skeleton { position:static; width:100%; height:auto; transform:none !important; filter:none !important; }
+  .section { page-break-inside: avoid; break-inside: avoid; border-top:1pt solid #000; padding-top:12pt; margin-top:12pt; }
+  h1, h2 { color:#000 !important; }
+  a { color:#000; text-decoration: underline; }
+  .pbp li, .cap, .cred, .btn { border:1pt solid #000 !important; background:#fff !important; color:#000 !important; box-shadow:none !important; }
+  footer { margin-top:24pt; border-top:1pt solid #000; padding-top:8pt; }
+}

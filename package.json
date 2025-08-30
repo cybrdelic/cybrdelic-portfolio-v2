@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-shader-demo",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Automation scripts to record scrolling/theme toggle demo video of the landing page.",
+  "scripts": {
+    "install:playwright": "playwright install",
+    "demo:record": "node scripts/record-demo.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.46.0"
+  }
+}

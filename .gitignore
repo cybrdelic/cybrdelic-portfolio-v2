@@ -1,0 +1,26 @@
+# Node
+node_modules/
+*.log
+npm-debug.log*
+
+# Build
+/dist/
+/demo-output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Misc
+*.webm
+*.mp4
+*.avi
+*.mov
+*.tmp
+*.bak
+
+# Playwright
+playwright-report/

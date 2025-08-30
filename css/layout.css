@@ -1,0 +1,550 @@
+/* =====================================================================
+	Layout Layer
+	- Global wrappers & masthead
+	- Hero section
+	- Project sections (split layout)
+	- Parallax background layers
+	- Debug overlays / utilities
+	===================================================================== */
+
+/* ========== Toggle (theme, grid, master, motion) ========== */
+.toggle.ghost {
+	background: transparent;
+	border-color: var(--line);
+	box-shadow: none;
+}
+
+.toggle.ghost:hover {
+	background: var(--card-bg);
+}
+
+/* Header group helpers */
+.header-group {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* (Removed legacy grid overlay debug styles) */
+
+/* ========== App wrapper layout ========== */
+.wrap {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	min-height: 100svh;
+}
+
+/* ========== Masthead (sticky) ========== */
+.masthead {
+	/* Upgraded: force-on-screen header (was sticky) */
+	position: fixed;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(100%, var(--maxw));
+	/* Layer above parallax + content */
+	z-index: 60; /* remove duplicate */
+	padding-left: var(--pad-x);
+	padding-right: var(--pad-x);
+	display: grid;
+	grid-template-rows: auto auto;
+	background: rgba(10,12,16,.92);
+	background: color-mix(in oklab, var(--bg-0) 92%, transparent);
+	border-bottom: 1px solid var(--line);
+}
+
+header,
+footer {
+	padding: var(--pad-y) var(--pad-x);
+}
+
+header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.masthead header {
+	padding-bottom: 12px;
+}
+
+.masthead nav.nav {
+	position: static;
+	padding: 4px var(--pad-x) 10px;
+	background: transparent;
+	border: 0;
+}
+
+/* Brand */
+.brand {
+	font-weight: 600;
+	letter-spacing: .02em;
+}
+
+.brand small {
+	color: var(--mute);
+	font-weight: 500;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	font-size: 11px;
+	margin-left: 10px;
+}
+
+/* Toggle button (shared) */
+.toggle {
+	--t-dur: var(--dur-med);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--bg-1);
+	color: var(--fg);
+	border: 1px solid rgba(128,128,128,.25);
+	border-radius: 999px;
+	padding: 8px 14px 8px 12px;
+	font-size: 12px;
+	letter-spacing: .04em;
+	cursor: pointer;
+	box-shadow: var(--shadow);
+	transition:
+		background var(--dur-med) var(--ease-emph),
+		border-color var(--dur-fast) var(--ease-emph-out),
+		color var(--dur-fast) linear;
+	position: relative;
+	overflow: hidden;
+}
+
+.toggle:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.toggle .tt-icon {
+	position: relative;
+	width: 18px;
+	height: 18px;
+	display: grid;
+}
+
+.toggle svg {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5;
+	transform-origin: 50% 50%;
+	transition: transform var(--spring-pop), opacity var(--dur-med) var(--ease-emph);
+}
+
+.toggle svg.moon {
+	position: absolute;
+	inset: 0;
+	fill: currentColor;
+	stroke: none;
+	opacity: 0;
+	transform: scale(.6) rotate(-30deg);
+}
+
+.toggle[data-state="light"] svg.sun {
+	opacity: 0;
+	transform: scale(.4) rotate(60deg);
+}
+
+.toggle[data-state="light"] svg.moon {
+	opacity: 1;
+	transform: scale(1) rotate(0deg);
+}
+
+.toggle .tt-label {
+	font-variant: all-small-caps;
+	letter-spacing: .12em;
+	position: relative;
+	display: inline-block;
+	min-width: 36px;
+}
+
+.toggle .tt-label::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: currentColor;
+	opacity: .35;
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	transition: transform var(--dur-med) var(--ease-emph);
+}
+
+.toggle:hover .tt-label::after {
+	transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toggle svg,
+	.toggle .tt-label::after { transition: none; }
+}
+
+/* =====================================================================
+	Hero
+	===================================================================== */
+.hero {
+	width: 100%;
+	padding: clamp(40px,10vh,120px) var(--pad-x) clamp(32px,8vh,96px);
+	display: grid;
+	place-items: center;
+	background: transparent;
+}
+
+.hero-inner {
+	max-width: var(--maxw);
+	display: grid;
+	gap: 26px;
+	text-align: center;
+}
+
+.hero h1 {margin:0;font-size:var(--step-5);line-height:var(--lh-tight);letter-spacing:var(--track-tight);color:var(--fg);font-weight:var(--fw-bold);}
+
+.hero-tagline {margin:0 auto;max-width:760px;font-size:var(--step-2);line-height:var(--lh-relaxed);color:var(--mute);font-weight:var(--fw-medium);}
+
+.hero-highlights {
+	--cols: auto-fit;
+	display: grid;
+	grid-template-columns: repeat(var(--cols), minmax(180px, 1fr));
+	gap: 12px;
+	list-style: none;
+	padding: 0;
+	margin: 8px auto 0;
+	max-width: 860px;
+}
+
+.hero-highlights li {padding:10px 12px;font:var(--fw-medium) 11px/1.2 var(--font-sys);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:14px;background:var(--card-bg);display:flex;flex-direction:column;gap:2px;min-height:72px;justify-content:center;}
+
+.hero-highlights b { font-weight: 600; color: var(--fg); }
+.hero-highlights span {font:var(--fw-regular) var(--step--2)/1.25 var(--font-sys);text-transform:none;letter-spacing:0;color:var(--mute);}
+
+.hero-cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	justify-content: center;
+	margin-top: 8px;
+}
+
+@media (max-width: 680px) {
+	.hero-highlights { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+	.hero h1 { font-size:var(--step-4); }
+}
+
+@media (max-width: 520px) {
+	.hero-inner { gap: 22px; }
+	.hero-highlights li { min-height: 64px; padding: 8px 10px; }
+	.hero-tagline { font-size: var(--step-1); }
+}
+
+/* Short viewport optimization: ensure primary CTAs visible without scroll */
+@media (max-height: 780px) {
+	.hero { padding-top: 56px; padding-bottom: 40px; place-items: start; }
+	.hero-inner { gap: 20px; display: flex; flex-direction: column; align-items: center; }
+	/* Reorder so CTAs come earlier */
+	.hero .hero-cta { order: 3; }
+	.hero .cap-strip, .hero .cred-row, .hero .hero-highlights { order: 4; }
+	.hero .hero-highlights { margin-top: 4px; gap: 8px; }
+	.hero .hero-highlights li { min-height: 56px; }
+}
+
+@media (max-height: 640px) {
+	.hero { padding-top: 48px; padding-bottom: 32px; }
+	/* On extremely short viewports hide less critical lists */
+	.hero .cap-strip, .hero .cred-row, .hero .hero-highlights { display: none; }
+}
+
+/* Moderate short viewport: prioritize CTAs without hiding content */
+@media (max-height: 860px) and (min-height: 781px) {
+	.hero { padding-top: 64px; padding-bottom: 52px; }
+	.hero-inner { display: flex; flex-direction: column; }
+	.hero .hero-cta { order: 3; }
+	.hero .cap-strip, .hero .cred-row, .hero .hero-highlights { order: 4; }
+}
+
+/* =====================================================================
+	Main Content Sections
+	===================================================================== */
+main {
+	padding: var(--masthead-h,0px) var(--pad-x) var(--pad-y);
+	display: grid;
+	gap: 72px;
+	justify-items: center;
+}
+
+.section {
+	width: 100%;
+	max-width: var(--maxw);
+	display: grid;
+	gap: 18px;
+	scroll-margin-top: 84px;
+}
+
+.split {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 18px;
+	align-items: start;
+	position: relative;
+}
+
+.section .split > div { position: relative; z-index: 0; }
+.section .split > div:last-child { z-index: 1; }
+
+@media (min-width: 920px) {
+	.split { grid-template-columns: 1.05fr .95fr; }
+}
+
+@media (min-width: 1080px) {
+	.section .split { grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: start; }
+	.section .split > div:first-child .media-shell {
+		border-radius: 22px;
+		box-shadow: 0 20px 48px -12px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04) inset;
+	}
+	.section .split > div:last-child {
+		position: relative;
+		z-index: 2;
+		background: linear-gradient(140deg, color-mix(in oklab, var(--bg-1) 96%, transparent) 0%, color-mix(in oklab, var(--bg-0) 82%, transparent) 100%);
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		padding: 18px 20px 22px;
+		box-shadow: 0 8px 24px -12px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset, 0 2px 10px -5px rgba(0,0,0,.45);
+		margin-top: 22px;
+		max-width: 100%;
+	}
+	.project-details-container { margin-left: 12px; }
+	.section .split > div:last-child h2 { margin: 0 0 6px; }
+	.section .split > div:last-child .lede { margin: 0 0 12px; line-height: 1.3; }
+}
+
+@media (max-width: 920px) {
+	.section .split > div:last-child { z-index: 1; }
+}
+
+/* Fine-tuning for project headings */
+.project-details-container h2 { font-size: clamp(17px,2.4vw,24px); }
+
+/* =====================================================================
+	Parallax Background Layers
+	===================================================================== */
+/* Perspective previously applied to body caused unnecessary rasterization scope; now only .parallax-layers holds 3d context */
+
+.parallax-layers { /* establishes 3d space only for background layers */
+	perspective: 1600px;
+	perspective-origin: 50% 30%;
+}
+
+.parallax-layers {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.parallax-layers .pl {
+	position: absolute;
+	inset: -10%;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	opacity: .9;
+	will-change: transform; /* filter removed from will-change (not animated continuously) */
+}
+
+/* =====================================================================
+	Advanced Responsiveness (Progressive Enhancement)
+	- Container queries for split layout (fallback: existing media queries)
+	- Safe-area insets & ultra-small viewports
+	- Large display scaling (>1400px)
+	- Landscape short view optimizations
+	===================================================================== */
+
+/* Safe-area padding: extend horizontal padding when device has notches */
+@supports (padding: max(0px)) {
+	body { padding-left: max(0px, env(safe-area-inset-left)); padding-right: max(0px, env(safe-area-inset-right)); }
+	.masthead header, .masthead nav.nav, footer { padding-left: max(var(--pad-x), env(safe-area-inset-left)); padding-right: max(var(--pad-x), env(safe-area-inset-right)); }
+	/* When masthead is centered fixed with own side padding, don't exceed max width with extra body padding */
+	.masthead { padding-left: max(var(--pad-x), env(safe-area-inset-left)); padding-right: max(var(--pad-x), env(safe-area-inset-right)); }
+}
+
+/* Provide a slightly wider max width on very large displays while constraining line length */
+@media (min-width: 1400px) {
+	:root { --maxw: 1240px; }
+	.section .split > div:last-child { padding: 24px 26px 28px; }
+	.project-details-container h2 { font-size: clamp(20px, 1.6vw, 30px); }
+}
+@media (min-width: 1840px) {
+	:root { --maxw: 1360px; }
+}
+
+/* Ultra-wide: avoid overly stretched hero by capping text measure */
+@media (min-width: 1600px) {
+	.hero-inner { max-width: 1200px; }
+	.hero-tagline { max-width: 900px; }
+}
+
+/* Extra small devices: tighten spacing & adapt media aspect */
+@media (max-width: 400px) {
+	:root { --pad-x: 14px; }
+	.hero { padding-top: 48px; }
+	.media-shell { aspect-ratio: 4 / 3; }
+	.actions { gap: 8px; }
+	.btn { padding: 6px 10px 5px; letter-spacing: .14em; }
+}
+
+/* Landscape phones (short height) refinement beyond existing short-height rules */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+	.hero { padding: 40px var(--pad-x) 32px; }
+	.hero-inner { gap: 18px; }
+	.hero-tagline { font-size: var(--step-1); }
+}
+
+/* Container query: make sections act as query containers (inline-size) */
+.section { container-type: inline-size; }
+
+/* Use container queries to adjust split instead of only viewport width */
+@container (min-width: 860px) {
+	.section .split { grid-template-columns: 1.1fr .9fr; }
+}
+@container (min-width: 980px) {
+	.section .split { grid-template-columns: 1.12fr .88fr; }
+}
+@container (min-width: 1120px) {
+	.section .split { grid-template-columns: 1.15fr .85fr; }
+}
+
+/* On medium widths where blueprint tags might collide, constrain media & let details flow after */
+@container (min-width: 860px) and (max-width: 1079px) {
+	.section .split > div:last-child { order: 2; }
+}
+
+/* Reduce gap on narrow-but-tall tablets */
+@media (min-height: 1000px) and (max-width: 820px) {
+	main { gap: 56px; }
+}
+
+/* Improve scroll-margin for anchored nav on very small screens */
+@media (max-width: 520px) {
+	.section { scroll-margin-top: 72px; }
+}
+
+/* Touch target comfort adjustments */
+@media (pointer: coarse) and (max-width: 800px) {
+	.tab { padding: 10px 14px; font-size: 13px; }
+	.toggle { padding: 10px 16px 10px 14px; }
+}
+
+/* High density (Retina+) subtle micro-adjust: slightly increase border contrast for clarity */
+@media (min-resolution: 2dppx) {
+	.btn, .cap, .cred, .pbp li { border-color: rgba(255,255,255,.18); }
+	@supports (color: color-mix(in oklab, white, black)) {
+		.btn, .cap, .cred, .pbp li { border-color: color-mix(in oklab,var(--fg) 18%,transparent); }
+	}
+}
+
+
+.layer-sky { background: var(--bg-0); filter: none; }
+.layer-grid { background: none; opacity: .15; }
+.layer-glow { background: none; opacity: 0; }
+
+/* Subtle depth lift for foreground: removed blanket will-change to avoid memory pressure; JS may add a class when actively animating */
+.depth-active { will-change: transform; }
+
+.depth-transform {
+	transition: transform .8s cubic-bezier(.25,.85,.3,1);
+	will-change: transform;
+}
+
+/* =====================================================================
+	Mobile-first Hardening (additional overrides)
+	===================================================================== */
+html, body { overflow-x: hidden; }
+
+@media (max-width: 760px) {
+	main { gap: 56px; }
+	.section { gap: 22px; }
+	.split { gap: 20px; }
+	.hero { padding-top: 72px; padding-bottom: 56px; }
+	.hero-inner { text-align: left; max-width: 680px; }
+	.hero h1 { font-size: clamp(30px, 9vw, 46px); line-height: 1.08; text-align: left; }
+	.hero-tagline { font-size: clamp(15px, 4.2vw, 18px); text-align: left; }
+	.hero-cta { justify-content: flex-start; }
+	.hero .cap-strip, .hero .cred-row { display: none; }
+	footer { flex-direction: column; gap: 8px; align-items: flex-start; }
+}
+
+/* Horizontal scroll chips for extremely narrow widths */
+@media (max-width: 420px) {
+	.hero-highlights { display: flex; overflow-x: auto; gap: 10px; padding: 2px 2px 4px; scroll-snap-type: x mandatory; }
+	.hero-highlights li { flex: 0 0 72%; min-width: 72%; scroll-snap-align: start; }
+	.hero-highlights::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 560px) {
+	/* Convert capability & credibility strips into horizontal scrollers */
+	.cap-strip, .cred-row { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x proximity; }
+	.cap-strip .cap, .cred-row .cred { flex: 0 0 68%; scroll-snap-align: start; }
+	.cap-strip::-webkit-scrollbar, .cred-row::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 520px) {
+	main { gap: 48px; }
+	.hero { padding-top: 64px; padding-bottom: 48px; }
+	.hero-inner { gap: 20px; }
+	.hero h1 { font-size: clamp(28px, 10.5vw, 40px); }
+	.hero-tagline { font-size: clamp(14px, 4.6vw, 17px); }
+	.actions { gap: 10px; }
+	.btn { padding: 8px 14px 7px; font-size: 11px; letter-spacing: .16em; }
+	.media-shell { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 380px) {
+	.hero h1 { font-size: clamp(24px, 11.5vw, 34px); }
+	.hero-tagline { font-size: 13px; }
+	.btn { padding: 8px 12px 7px; letter-spacing: .14em; }
+	.meta { gap: 6px; }
+}
+
+@media (max-width: 640px) {
+	.meta { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; }
+	.meta .k { scroll-snap-align: start; }
+}
+
+@media (max-width: 760px) {
+	.depth-transform { transform: none !important; }
+	.parallax-layers { display: none; }
+	.section .split > div:last-child { background: none; border: 0; padding: 0; box-shadow: none; margin-top: 0; }
+}
+
+/* Scroll-margin refine for anchored nav on small devices */
+@media (max-width: 520px) {
+	.section { scroll-margin-top: 68px; }
+}
+
+/* Tighter vertical rhythm between media and details on mobile */
+@media (max-width: 760px) {
+	.split > div:first-child { margin-bottom: 4px; }
+	.split figure.media-shell { margin: 0 0 12px; }
+	.project-details-container h2 { margin-top: 0; }
+}
+
+/* Coarse pointer comfort */
+@media (pointer: coarse) and (max-width: 760px) {
+	.btn { min-height: 42px; }
+	.toggle { padding: 10px 18px 10px 14px; }
+}
+
+/* Landscape phone adjustments */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+	.hero { padding-top: 48px; padding-bottom: 40px; }
+	main { gap: 44px; }
+}

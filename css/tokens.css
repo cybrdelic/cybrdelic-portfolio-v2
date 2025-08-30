@@ -1,0 +1,144 @@
+/* Core design tokens & theme surfaces */
+:root{
+	/* Semantic role aliases (map to physical tokens, future theming uses these) */
+	--color-bg-page:var(--bg-0);
+	--color-bg-elevated:var(--bg-1);
+	--color-fg-primary:var(--fg);
+	--color-fg-muted:var(--mute);
+	--color-accent:var(--accent);
+	--color-border-subtle:var(--line);
+	--color-surface-card:var(--card-bg);
+	--focus-outline:var(--focus-ring);
+	/* Color (dark default) */
+	--bg-0:#0A0C10; /* page */
+	--bg-1:#10141C; /* elevated */
+	--fg:#E6EBF2;
+	--mute:#99A3B3;
+	--accent:#7BC7FF;
+	--accent-glow:color-mix(in oklab,var(--accent) 55%,transparent);
+	--accent-soft-shadow:0 2px 10px -2px color-mix(in oklab,var(--accent) 30%,transparent);
+	--accent-strong-shadow:0 0 24px -6px color-mix(in oklab,var(--accent) 55%,transparent);
+	--line:color-mix(in oklab,var(--fg) 14%,transparent);
+	--card-bg:color-mix(in oklab,var(--bg-1) 92%,transparent);
+	--chip-bg:var(--card-bg);
+	--chip-fg:var(--fg);
+	--chip-br:var(--line);
+	--shadow:0 2px 4px -2px rgba(0,0,0,.55),0 6px 24px -8px rgba(0,0,0,.55);
+
+    /* Typography system */
+	--font-sys:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+	--font-mono:ui-monospace,Menlo,Monaco,"Cascadia Mono","Segoe UI Mono",monospace;
+	/* Size scale (fluid clamps where useful) */
+	--step--2:11px; /* micro */
+	--step--1:12px; /* xs */
+	--step-0:14px;  /* sm / base */
+	--step-1:clamp(15px,0.9vw,16px); /* body+ */
+	--step-2:clamp(18px,1.4vw,20px); /* subhead */
+	--step-3:clamp(24px,2.4vw,32px); /* h3 */
+	--step-4:clamp(30px,4.2vw,48px); /* h2 */
+	--step-5:clamp(40px,5.8vw,64px); /* h1 minor */
+	--step-6:clamp(54px,7.2vw,86px); /* display */
+	/* Line heights */
+	--lh-tight:1.1;--lh-snug:1.25;--lh-normal:1.45;--lh-relaxed:1.6;
+	/* Weights */
+	--fw-regular:400;--fw-medium:500;--fw-semi:560;--fw-bold:650;--fw-heavy:750;
+	/* Tracking presets */
+	--track-tight:-.01em;--track-normal:.01em;--track-wide:.06em;--track-ultra:.18em;
+	/* Font feature settings (opt-in) */
+	--font-feat:"cv05","ss03","tnum","cv02";
+
+	/* Spacing scale */
+	--radius-sm:6px;--radius-md:12px;--radius-lg:22px;
+	--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:22px;--space-6:32px;--space-7:48px;
+
+	/* Z layers */
+	--z-1:10;--z-2:100;--z-3:400;--z-overlay:800;--z-max:9999;
+
+	/* Motion tokens */
+	--dur-fast:.22s;--dur-med:.5s;--dur-slow:.9s;--dur-glacial:1.6s;
+	/* High refresh dynamic durations (used by JS to scale subtle motion) */
+	--hz-target:240; /* design target refresh (hz) */
+	--hz-base:60; /* reference baseline */
+	/* Scaled factors: CSS can opt in via calc(var(--dur-fast) * var(--hz-scale)) */
+	--hz-scale:calc(var(--hz-base) / var(--hz-current, var(--hz-base))); /* updated at runtime */
+	--ease-emph:cubic-bezier(.5,0,.2,1); /* slightly snappier in */
+	--ease-emph-out:cubic-bezier(.17,.67,.4,.98); /* more abrupt stop */
+	--ease-smooth:cubic-bezier(.45,.05,.25,1); /* more mechanical glide */
+	--spring-pop:cubic-bezier(.25,1.4,.42,1); /* reduced overshoot */
+	/* Robotic variants */
+	--ease-robotic:cubic-bezier(.65,0,.4,.9);
+	--ease-robotic-step:steps(6,end);
+	--robotic-shift:.38s var(--ease-robotic);
+	--robotic-fade:.42s var(--ease-robotic);
+
+	/* Misc */
+	--focus-ring:0 0 0 2px color-mix(in oklab,var(--accent) 70%,transparent);
+		/* Media / HUD */
+		--video-ovl-bg:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35));
+		--vignette:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));
+		--grain-strength:.20;
+		--hud-track:.18em;
+		--hud-size:10px;
+		--hud-op:.75;
+		--video-filter:contrast(1.05) saturate(1.05);
+			/* Layout spacing (was lost in overwrite) */
+			--pad-x:clamp(16px,3vw,28px);
+			--pad-y:clamp(18px,4vh,36px);
+			--maxw:1080px;
+}
+
+/* Light theme overrides */
+html[data-theme="light"]{
+	--bg-0:#F5F7FA;
+	--bg-1:#E9EEF4;
+	--fg:#11161E;
+	--mute:#546173;
+	--accent:#006DCA;
+	--accent-glow:color-mix(in oklab,var(--accent) 60%,transparent);
+	--line:color-mix(in oklab,var(--fg) 22%,transparent);
+	--card-bg:color-mix(in oklab,#FFFFFF 92%,transparent);
+	--chip-bg:var(--card-bg);
+	--chip-fg:var(--fg);
+	--chip-br:var(--line);
+	--shadow:0 2px 4px -2px rgba(0,0,0,.15),0 6px 22px -8px rgba(0,0,0,.15);
+		--video-ovl-bg:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.05));
+		--vignette:radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 55%,rgba(0,0,0,.25));
+		--grain-strength:.15;
+		--hud-op:.6;
+		--video-filter:contrast(1.02) saturate(1.02);
+}
+
+/* Dim theme (between dark & light for lower contrast sessions) */
+html[data-theme="dim"]{
+	--bg-0:#13171E;
+	--bg-1:#1B2129;
+	--fg:#E2E7EE;
+	--mute:#8893A3;
+	--accent:#4DA9EC;
+	--accent-glow:color-mix(in oklab,var(--accent) 58%,transparent);
+	--line:color-mix(in oklab,var(--fg) 18%,transparent);
+	--card-bg:color-mix(in oklab,var(--bg-1) 90%,transparent);
+	--chip-bg:var(--card-bg);
+	--chip-fg:var(--fg);
+	--chip-br:var(--line);
+	--shadow:0 2px 4px -2px rgba(0,0,0,.5),0 6px 22px -8px rgba(0,0,0,.5);
+	--video-ovl-bg:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.45));
+	--vignette:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5));
+	--grain-strength:.18;
+	--hud-op:.7;
+	--video-filter:contrast(1.04) saturate(1.04);
+}
+
+/* Transitional aesthetics */
+body{transition:background-color var(--dur-med) var(--ease-emph),color var(--dur-med) linear;}
+html[data-theme="light"] body{color:var(--fg);}
+
+/* Nav / indicator depend on accent: ensure smooth change */
+.nav-indicator{transition:width .5s var(--ease-emph),transform .6s var(--ease-emph-out),background-color var(--dur-med) var(--ease-emph),opacity .4s var(--ease-emph)}
+
+/* Toggle specific (sun/moon) subtle color shift */
+#themeToggle{transition:background var(--dur-med) var(--ease-smooth),border-color var(--dur-fast) linear,color var(--dur-fast) linear}
+
+/* Utility: blueprint pulse (JS adds .bp-pulse-once to section) */
+@keyframes bp-pulse-ring{0%{transform:scale(.6);opacity:.55}60%{transform:scale(1.4);opacity:0}100%{transform:scale(1.6);opacity:0}}
+.bp-pulse-once .bp-tag:first-of-type::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid var(--accent);animation:bp-pulse-ring 1.4s var(--ease-emph-out) forwards;mix-blend-mode:overlay}

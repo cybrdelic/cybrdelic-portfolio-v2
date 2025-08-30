@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Cinematic product teasers, WebGPU simulation kernels, and perception tooling — deterministic, HUD-clean, performance tuned." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0C10" />
+
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="cybrdelic — Product Cinema & Simulation" />
+  <meta property="og:description" content="Cinematic product teasers, WebGPU simulation kernels, and perception tooling — deterministic, HUD-clean, performance tuned." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cybrdelic.dev" />
+
+  <title>cybrdelic — Product Cinema & Simulation</title>
+
+  <!-- Critical inline CSS (trimmed) + async full CSS load -->
+  <style>
+    /* Critical tokens (subset) */
+    :root{--bg-0:#0A0C10;--bg-1:#10141C;--fg:#E6EBF2;--mute:#99A3B3;--accent:#7BC7FF;--accent-glow:color-mix(in oklab,var(--accent) 55%,transparent);--line:color-mix(in oklab,var(--fg) 14%,transparent);--card-bg:color-mix(in oklab,var(--bg-1) 92%,transparent);--pad-x:clamp(16px,3vw,28px);--pad-y:clamp(18px,4vh,36px);--maxw:1080px;--dur-med:.55s;--ease-emph:cubic-bezier(.4,.8,.2,1);}html{height:100%;scroll-behavior:smooth}body{margin:0;background:var(--bg-0);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;-webkit-font-smoothing:antialiased;line-height:1.5;}
+    .wrap{max-width:var(--maxw);margin:0 auto;}
+    header,footer{padding:var(--pad-y) var(--pad-x);}footer{color:var(--mute);font-size:12px;display:flex;justify-content:space-between}
+    .masthead{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg-0) 92%,transparent);border-bottom:1px solid var(--line)}
+    .brand{font-weight:600;letter-spacing:.02em}.brand small{color:var(--mute);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-left:10px}
+    .toggle{--dur-fast:.25s;display:inline-flex;align-items:center;gap:6px;background:var(--bg-1);color:var(--fg);border:1px solid rgba(128,128,128,.25);border-radius:999px;padding:8px 14px 8px 12px;font-size:12px;letter-spacing:.04em;cursor:pointer;transition:background var(--dur-med) var(--ease-emph),border-color var(--dur-fast) var(--ease-emph),color var(--dur-fast) linear;box-shadow:0 2px 4px -2px rgba(0,0,0,.55),0 6px 18px -8px rgba(0,0,0,.55)}
+    .toggle .tt-icon{width:18px;height:18px;position:relative;display:grid}.toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.5;transition:transform .55s,opacity .55s}.toggle svg.moon{position:absolute;inset:0;fill:currentColor;stroke:none;opacity:0;transform:scale(.6) rotate(-30deg)}.toggle[data-state="light"] svg.sun{opacity:0;transform:scale(.4) rotate(60deg)}.toggle[data-state="light"] svg.moon{opacity:1;transform:scale(1) rotate(0deg)}
+    nav.nav{padding:8px var(--pad-x)}.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{padding:8px 12px;border-radius:999px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid var(--line);background:var(--card-bg);transition:color .35s,border-color .35s,background .4s}.tab:is(:hover,:focus-visible){color:var(--fg);border-color:var(--accent)}.tab[aria-current="true"]{color:var(--fg);border-color:var(--accent)}.nav-indicator{position:absolute;top:2px;height:calc(100% - 4px);border-radius:999px;background:linear-gradient(135deg,var(--accent) 0%,color-mix(in oklab,var(--accent) 40%,transparent) 100%);opacity:.14;pointer-events:none}
+    .hero{padding:clamp(40px,10vh,120px) var(--pad-x) clamp(32px,8vh,96px);text-align:center;display:grid;gap:26px}
+    h1{margin:0;font-size:clamp(30px,6vw,70px);line-height:1.05;letter-spacing:.01em}
+    .hero-tagline{margin:0 auto;max-width:760px;font-size:clamp(14px,1.4vw,20px);line-height:1.4;color:var(--mute)}
+    .cap-strip,.cred-row,.hero-highlights{display:grid;gap:10px}
+    .cap,.cred,.hero-highlights li{border:1px solid var(--line);border-radius:14px;background:var(--card-bg);padding:10px 12px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+    .btn{--btn-fg:color-mix(in oklab,var(--fg) 75%,transparent);--btn-br:color-mix(in oklab,var(--fg) 16%,transparent);--btn-bg:linear-gradient(135deg,color-mix(in oklab,var(--bg-1) 92%,transparent) 0%,color-mix(in oklab,var(--bg-0) 85%,transparent) 100%);display:inline-flex;align-items:center;gap:8px;padding:6px 14px 5px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--btn-br);background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;border-radius:2px;transition:all .45s cubic-bezier(.4,.85,.2,1)}.btn:hover,.btn:focus-visible{border-color:var(--accent);color:var(--accent)}
+  .corner-layer{position:fixed;inset:0;pointer-events:none;z-index:10000}
+  .corner-label{position:absolute;font-size:11px;letter-spacing:.3em;font-weight:600;text-transform:uppercase;pointer-events:none;opacity:.7;color:var(--fg);text-shadow:0 0 8px rgba(0,0,0,.6);line-height:1;white-space:nowrap}
+  .corner-label.tl{top:12px;left:16px}.corner-label.tr{top:12px;right:16px}.corner-label.bl{bottom:12px;left:16px}.corner-label.br{bottom:12px;right:16px}
+  /* Scroll progress indicator removed */
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  @media (max-width:640px){.corner-label{font-size:9px;letter-spacing:.25em}}
+  /* Nanobot fabric (minimal critical styles; rendering script loads later) */
+  .layer-nanofabric{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:normal}
+  .layer-nanofabric canvas{width:100%;height:100%;display:block;pointer-events:none;opacity:.25;mix-blend-mode:screen;transition:opacity .8s ease;filter:contrast(105%) brightness(.9);}
+  :root[data-theme="light"] .layer-nanofabric canvas{opacity:.20;mix-blend-mode:multiply;filter:contrast(100%) brightness(1.05);}
+  @media (prefers-reduced-motion: reduce){.layer-nanofabric canvas{opacity:.18}}
+  </style>
+  <noscript><link rel="stylesheet" href="css/main.css"></noscript>
+
+  <!-- Theme handler script -->
+  <script>
+    // Early theme apply to avoid flash
+    (function(){
+      try {
+        document.documentElement.classList.remove('no-js');
+        const ls = localStorage.getItem('theme');
+        if (ls) {
+          document.documentElement.setAttribute('data-theme', ls);
+        } else {
+          const m = window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.setAttribute('data-theme', m ? 'light' : 'dark');
+        }
+      } catch(e) {
+        /* ignore */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Corner labels layer -->
+  <div class="corner-layer" aria-hidden="true">
+    <div class="corner-label tl">AUTOMATION</div>
+    <div class="corner-label tr">COGNITION</div>
+    <div class="corner-label bl">PERCEPTION</div>
+    <div class="corner-label br">SIMULATION</div>
+  </div>
+  <!-- Scroll progress indicator removed -->
+
+  <div class="parallax-layers" aria-hidden="true">
+    <div class="pl layer-sky" data-parallax-bg data-depth="0.08"></div>
+    <div class="pl layer-grid" data-parallax-bg data-depth="0.18"></div>
+    <div class="pl layer-glow" data-parallax-bg data-depth="0.28"></div>
+    <!-- Subtle nanobot fabric background (canvas-driven) -->
+    <div class="pl layer-nanofabric" data-parallax-bg data-depth="0.22" aria-hidden="true">
+      <canvas id="nanoFabric" width="0" height="0"></canvas>
+    </div>
+  </div>
+  <div class="wrap">
+  <div class="masthead">
+  <header>
+  <div class="brand">cybrdelic <small>software engineer</small></div>
+  <div class="header-group">
+  <button class="toggle" id="themeToggle" aria-label="Toggle theme" data-state="dark">
+        <span class="tt-icon" aria-hidden="true">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g class="rays"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/><line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/></g></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+        </span>
+        <span class="tt-label">Light</span>
+      </button>
+  <!-- Grid toggle removed -->
+  <!-- Master toggle removed -->
+  <!-- Motion toggle removed -->
+  <!-- Accent picker removed -->
+  </div>
+  </header>
+  <!-- nav -->
+  <nav class="nav" aria-label="nav">
+      <div class="tabs">
+        <a class="tab" href="#overview" data-anim="fade-up-sm" data-anim-extra-delay="0">Overview</a>
+        <a class="tab" href="#demosnap" data-anim="fade-up-sm" data-anim-extra-delay="40">DemoSnap</a>
+        <a class="tab" href="#commitaura" data-anim="fade-up-sm" data-anim-extra-delay="80">CommitAura</a>
+        <a class="tab" href="#jjugg" data-anim="fade-up-sm" data-anim-extra-delay="120">JJUGG</a>
+        <a class="tab" href="#tessellarity" data-anim="fade-up-sm" data-anim-extra-delay="160">Tessellarity</a>
+        <a class="tab" href="#outersense" data-anim="fade-up-sm" data-anim-extra-delay="200">OuterSense</a>
+        <a class="tab" href="#clippd" data-anim="fade-up-sm" data-anim-extra-delay="240">Clippd</a>
+        <a class="tab" href="#xelathemes" data-anim="fade-up-sm" data-anim-extra-delay="280">Xela Themes</a>
+    <span class="nav-indicator" aria-hidden="true"></span>
+      </div>
+      <!-- Mobile navigation select (shown under 600px) -->
+      <label for="mobileNav" class="sr-only">Jump to section</label>
+      <select id="mobileNav" class="mobile-nav-select" aria-label="Jump to section">
+        <option value="#overview">Overview</option>
+        <option value="#demosnap">DemoSnap</option>
+        <option value="#commitaura">CommitAura</option>
+        <option value="#jjugg">JJUGG</option>
+        <option value="#tessellarity">Tessellarity</option>
+        <option value="#outersense">OuterSense</option>
+        <option value="#clippd">Clippd</option>
+        <option value="#xelathemes">Xela Themes</option>
+      </select>
+    </nav>
+  </div>
+  <main>
+      <!-- ========== Overview / Hero ========== -->
+  <section class="hero" id="overview" aria-labelledby="h-overview" data-reveal>
+        <div class="hero-inner">
+          <!-- CTA moved to top (directly under nav) -->
+          <div class="hero-cta" data-hp-speed="0.9" data-anim="scale-in">
+            <a href="#demosnap" class="btn">Explore Work</a>
+            <a href="mailto:studio@cybrdelic.dev" class="btn">Contact</a>
+          </div>
+          <h1 id="h-overview" class="no-split" data-hp-speed="0.25" data-anim="fade-up stagger-fast">Shipping resilient web platforms & exploratory R&D</h1>
+          <p class="hero-tagline" data-hp-speed="0.45" data-anim="fade-up-sm stagger-fast">I build and evolve production web applications (ATS, contractor ops, internal tools) while prototyping visualization, automation & sensing ideas—balancing domain clarity, performance budgets, DX, and maintainability.</p>
+          <div class="cap-strip auto-scroll highway" aria-label="Core pillars" data-speed="60" data-hp-speed="0.6" data-anim="fade-up-sm">
+            <div class="cap" data-anim="fade-up-sm" data-anim-extra-delay="0"><b>Domain Platforms</b><span>Clear bounded models</span></div>
+            <div class="cap" data-anim="fade-up-sm" data-anim-extra-delay="50"><b>Data & Integrations</b><span>Idempotent + observable</span></div>
+            <div class="cap" data-anim="fade-up-sm" data-anim-extra-delay="100"><b>DX & Tooling</b><span>Velocity past month 6</span></div>
+            <div class="cap" data-anim="fade-up-sm" data-anim-extra-delay="150"><b>Observability & Quality</b><span>Tracing, tests, SLOs</span></div>
+            <div class="cap" data-anim="fade-up-sm" data-anim-extra-delay="200"><b>R&D / Visualization</b><span>Prototypes that inform</span></div>
+          </div>
+          <div class="cred-row auto-scroll highway" aria-label="Signals / metrics" data-speed="55" data-hp-speed="0.7" data-anim="fade-up-sm">
+            <div class="cred" data-anim="fade-up-sm" data-anim-extra-delay="0"><b>&lt;200ms</b><span>P95 core actions</span></div>
+            <div class="cred" data-anim="fade-up-sm" data-anim-extra-delay="50"><b>Zero</b><span>Flaky test tolerance</span></div>
+            <div class="cred" data-anim="fade-up-sm" data-anim-extra-delay="100"><b>Weekly</b><span>Ship cadence</span></div>
+            <div class="cred" data-anim="fade-up-sm" data-anim-extra-delay="150"><b>Dual</b><span>Prod + R&D track</span></div>
+          </div>
+          <ul class="hero-highlights auto-scroll highway" aria-label="Representative strengths" data-speed="50" data-hp-speed="0.8" data-anim="fade-up-sm">
+            <li data-anim="fade-up-sm" data-anim-extra-delay="0"><b>Domain refactors</b><span> — reduce divergence</span></li>
+            <li data-anim="fade-up-sm" data-anim-extra-delay="40"><b>Integration hardening</b><span> — retries + idempotency</span></li>
+            <li data-anim="fade-up-sm" data-anim-extra-delay="80"><b>Feature flags & previews</b><span> — safe iteration</span></li>
+            <li data-anim="fade-up-sm" data-anim-extra-delay="120"><b>Visualization prototypes</b><span> — guide product bets</span></li>
+          </ul>
+          <!-- hero-cta original location removed (now at top) -->
+        </div>
+      </section>
+
+      <!-- ========== DemoSnap ========== -->
+  <section class="section" id="demosnap" aria-labelledby="h-ds" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="DemoSnap teaser" data-anim="slide-right fade-in">
+              <div class="skeleton" aria-hidden="true"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%230A0C10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif' font-size='56' fill='%23E6EBF2' opacity='0.8'%3EDemoSnap%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/demosnap-1080.webm","w":1080},
+                       {"type":"video/webm","src":"media/demosnap-720.webm","w":720},
+                       {"type":"video/mp4", "src":"media/demosnap-1080.mp4","w":1080},
+                       {"type":"video/mp4", "src":"media/demosnap-720.mp4","w":720}
+                     ]'></video>
+              <div class="grain" aria-hidden="true"></div>
+              <div class="hud" aria-hidden="true">
+                <div class="tl">Wikipedia Deep&nbsp;Dive</div>
+                <div class="tr">DOF&nbsp;+&nbsp;Inertia</div>
+                <div class="bl">01&nbsp;/&nbsp;07</div>
+                <div class="br">demosnap</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>Deterministic Compositor</span></li>
+                <li><span>Focus Cues & DOF</span></li>
+                <li><span>Cursor Inertia Track</span></li>
+                <li><span>HUD Discipline</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>Prototype</b></span>
+              <span class="k" data-anim="fade-up-sm">Focus: <b>UI teasers</b></span>
+              <span class="k" data-anim="fade-up-sm">Latency target: <b>&lt; 10ms HUD</b></span>
+            </div>
+          </div>
+          <div class="project-details-container">
+            <h2 id="h-ds" data-reveal-words data-anim="fade-up-sm">DemoSnap — studio-tight teasers, no timeline</h2>
+            <p class="lede" data-anim="fade-up-sm">Script a flow (search, tab, hover, select), get a <strong>cinematic</strong> teaser with <strong>HUD-clean</strong> overlays. <em>Motion lives inside the media; page stays quiet.</em></p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"> <b>Problem:</b> Manual timeline editing & style drift.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> Deterministic compositor from scripted IR.</li><li data-anim="fade-up-sm"><b>Proof:</b> <em>Sub-10ms HUD</em>, zero timeline scrubbing.</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/demosnap" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://demosnap.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">Focus cues, DOF, inertia & cursor tracks — deterministic, timeline-free compositor.</p>
+            <div class="bp-content" id="bp-ds-purpose"><b>Purpose:</b> Replace manual timeline editing with a deterministic compositor: scripted flows → cinematic teaser (HUD discipline, quiet chrome).</div>
+            <div class="bp-content" id="bp-ds-how"><b>How It Works:</b> Playwright flow IR → event stream → FFmpeg/WebCodecs passes (focus cue, DOF, inertia, cursor) with style guardrails + theme parity.</div>
+            <div class="bp-content" id="bp-ds-roadmap">
+              <div class="roadmap" aria-labelledby="rm-ds-label">
+                <p id="rm-ds-label" class="rm-label"><b>Roadmap</b></p>
+                <ul class="roadmap-tl" role="list">
+                  <li class="rm-item done">
+                    <span class="rm-bullet" aria-hidden="true"></span>
+                    <div class="rm-body">
+                      <b class="rm-title">DSL v2</b>
+                      <span class="rm-note">Core expressive syntax shipped</span>
+                    </div>
+                  </li>
+                  <li class="rm-item pending">
+                    <span class="rm-bullet" aria-hidden="true"></span>
+                    <div class="rm-body">
+                      <b class="rm-title">Stitcher & Title Cards</b>
+                      <span class="rm-note">Automatic scene joins + branded intro</span>
+                    </div>
+                  </li>
+                  <li class="rm-item pending">
+                    <span class="rm-bullet" aria-hidden="true"></span>
+                    <div class="rm-body">
+                      <b class="rm-title">Key‑Moment Detector</b>
+                      <span class="rm-note">Heuristic + ML scoring for cuts</span>
+                    </div>
+                  </li>
+                  <li class="rm-item pending">
+                    <span class="rm-bullet" aria-hidden="true"></span>
+                    <div class="rm-body">
+                      <b class="rm-title">3D Framing Preset</b>
+                      <span class="rm-note">Depth cues / camera easing pack</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- blueprint tags (positioned relative to entire project unit) -->
+          <button class="bp-tag left" data-target="bp-ds-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-ds-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-ds-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+      <!-- ========== CommitAura ========== -->
+  <section class="section" id="commitaura" aria-labelledby="h-ca" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="CommitAura teaser" data-anim="slide-left fade-in">
+              <div class="skeleton"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271920%27 height=%271080%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%270A0C10%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 text-anchor=%27middle%27 font-family=%27Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif%27 font-size=%2756%27 fill=%27%23E6EBF2%27 opacity=%270.8%27%3ECommitAura%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/commitaura-1080.webm"},
+                       {"type":"video/mp4", "src":"media/commitaura-1080.mp4"}
+                     ]'></video>
+              <div class="grain"></div>
+              <div class="hud">
+                <div class="tl">git diff → context</div>
+                <div class="tr">LLM craft</div>
+                <div class="bl">02 / 07</div>
+                <div class="br">cargo install</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>Diff Parser</span></li>
+                <li><span>Tonal Sampling</span></li>
+                <li><span>Guardrails Engine</span></li>
+                <li><span>Offline Templates</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>Live</b></span>
+              <span class="k" data-anim="fade-up-sm">Scope: <b>commit msg</b></span>
+              <span class="k" data-anim="fade-up-sm">Fallback: <b>offline templates</b></span>
+            </div>
+          </div>
+          <div class="project-details-container">
+            <h2 id="h-ca" data-reveal-words data-anim="fade-up-sm">CommitAura — zero-friction commit messages</h2>
+            <p class="lede" data-anim="fade-up-sm">Reads staged hunks + last N commits; emits <strong>tight, conventional</strong> messages. No bikeshedding.</p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"><b>Problem:</b> Inconsistent commit tone & missed context.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> Diff + tone sampling + guardrails.</li><li data-anim="fade-up-sm"><b>Proof:</b> 100% conv spec adherence (offline fallback).</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/commitaura" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://commitaura.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">Parses staged diff + last commits → tone-matched conventional message (LLM or offline templates).</p>
+            <div class="bp-content" id="bp-ca-purpose"><b>Purpose:</b> Eliminate friction + style drift; ensure every commit message fits team conventions automatically.</div>
+            <div class="bp-content" id="bp-ca-how"><b>How It Works:</b> Parse staged diff → summarize hunks; sample last commits → tone profile; LLM or offline rules emit guarded subject/body.</div>
+            <div class="bp-content" id="bp-ca-roadmap"><b>Roadmap:</b> Story mode ✓ · Multi-repo memory · Conv commit autofix.</div>
+          </div>
+          <button class="bp-tag left" data-target="bp-ca-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-ca-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-ca-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+      <!-- ========== JJUGG ========== -->
+  <section class="section" id="jjugg" aria-labelledby="h-jj" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="JJUGG teaser" data-anim="slide-right fade-in">
+              <div class="skeleton"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%230A0C10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif' font-size='56' fill='%23E6EBF2' opacity='0.8'%3EJJUGG%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/jjugg-1080.webm"},
+                       {"type":"video/mp4", "src":"media/jjugg-1080.mp4"}
+                     ]'></video>
+              <div class="grain"></div>
+              <div class="hud">
+                <div class="tl">Userscript capture</div>
+                <div class="tr">Email ingest</div>
+                <div class="bl">03 / 07</div>
+                <div class="br">offline</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>Userscript Capture</span></li>
+                <li><span>Normalization Schema</span></li>
+                <li><span>Email Tagging Agent</span></li>
+                <li><span>Insight Dashboards</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>Alpha</b></span>
+              <span class="k" data-anim="fade-up-sm">Storage: <b>local DB</b></span>
+              <span class="k" data-anim="fade-up-sm">Privacy: <b>Local-first</b></span>
+            </div>
+          </div>
+          <div class="project-details-container">
+            <h2 id="h-jj" data-reveal-words data-anim="fade-up-sm">JJUGG — local job-tracking with teeth</h2>
+            <p class="lede" data-anim="fade-up-sm">Userscript scrapes submissions → cleans → stores locally. Email agent tracks replies → dashboards, pipeline, prep.</p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"><b>Problem:</b> Fragmented job data & privacy risk.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> Local-first unified capture + email tagging.</li><li data-anim="fade-up-sm"><b>Proof:</b> One DB of every submission & reply.</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/jjugg" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://jjugg.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">Capture → normalize → tag via email ingest → dashboards & insights (local-first).</p>
+            <div class="bp-content" id="bp-jj-purpose"><b>Purpose:</b> Personal ATS with real data: every submission + response unified, privacy intact.</div>
+            <div class="bp-content" id="bp-jj-how"><b>How It Works:</b> Userscript logs form + JD → normalize schema; email agent tags stages; DB drives dashboards & timers.</div>
+            <div class="bp-content" id="bp-jj-roadmap"><b>Roadmap:</b> Ingest page ✓ · Offline autopilot · Resume variant tracking.</div>
+          </div>
+          <button class="bp-tag left" data-target="bp-jj-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-jj-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-jj-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+      <!-- ========== Tessellarity ========== -->
+  <section class="section" id="tessellarity" aria-labelledby="h-ts" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="Tessellarity teaser" data-anim="slide-left fade-in">
+              <div class="skeleton"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%230A0C10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif' font-size='56' fill='%23E6EBF2' opacity='0.8'%3ETessellarity%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/tessellarity-1080.webm"},
+                       {"type":"video/mp4", "src":"media/tessellarity-1080.mp4"}
+                     ]'></video>
+              <div class="grain"></div>
+              <div class="hud">
+                <div class="tl">WGSL hot-reload</div>
+                <div class="tr">MLS-MPM</div>
+                <div class="bl">04 / 07</div>
+                <div class="br">debug UIs</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>Kernel Registry</span></li>
+                <li><span>Inspector Stack</span></li>
+                <li><span>Param Panels</span></li>
+                <li><span>Hot Reload Safety</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>Alpha</b></span>
+              <span class="k" data-anim="fade-up-sm">Engine: <b>WebGPU</b></span>
+              <span class="k" data-anim="fade-up-sm">Focus: <b>fidelity</b></span>
+            </div>
+          </div>
+          <div class="project-details-container">
+            <h2 id="h-ts" data-reveal-words data-anim="fade-up-sm">Tessellarity — WebGPU simulation kernel</h2>
+            <p class="lede" data-anim="fade-up-sm">Hot-reloadable WGSL kernels, <strong>world-class debug UI</strong>, param registries, inspector overlays. Current lab: <strong>MLS-MPM water</strong>.</p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"><b>Problem:</b> Slow iteration & opaque GPU passes.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> Safe hot-reload registry + inspectors.</li><li data-anim="fade-up-sm"><b>Proof:</b> Live kernel swap w/o losing state.</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/tessellarity" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://tessellarity.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">Registry + inspector + hot-reload kernels; built for teaching fidelity (water lab).</p>
+            <div class="bp-content" id="bp-ts-purpose"><b>Purpose:</b> Engineering-grade sandbox: inspect passes, tweak params, teach simulation internals.</div>
+            <div class="bp-content" id="bp-ts-how"><b>How It Works:</b> Kernel registry tracks pipelines/bind groups; hot-reload swaps WGSL safely; inspector overlays debug each pass.</div>
+            <div class="bp-content" id="bp-ts-roadmap"><b>Roadmap:</b> Water lab ✓ · Material labs WIP · Rigid bodies · Cloud batch sims.</div>
+          </div>
+          <button class="bp-tag left" data-target="bp-ts-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-ts-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-ts-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+      <!-- ========== OuterSense ========== -->
+  <section class="section" id="outersense" aria-labelledby="h-os" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="OuterSense teaser" data-anim="slide-right fade-in">
+              <div class="skeleton"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%230A0C10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif' font-size='56' fill='%23E6EBF2' opacity='0.8'%3EOuterSense%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/outersense-1080.webm"},
+                       {"type":"video/mp4", "src":"media/outersense-1080.mp4"}
+                     ]'></video>
+              <div class="grain"></div>
+              <div class="hud">
+                <div class="tl">3D head/eyes</div>
+                <div class="tr">gaze-ray</div>
+                <div class="bl">05 / 07</div>
+                <div class="br">calibration</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>3D Head Model</span></li>
+                <li><span>Eye Pose Solver</span></li>
+                <li><span>Gaze Ray Cast</span></li>
+                <li><span>Calibration Loop</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>Near-complete</b></span>
+              <span class="k" data-anim="fade-up-sm">Uses: <b>presence-aware UI</b></span>
+            </div>
+          </div>
+          <div class="project-details-container">
+            <h2 id="h-os" data-reveal-words data-anim="fade-up-sm">OuterSense — 3D gaze + digital twin</h2>
+            <p class="lede" data-anim="fade-up-sm">Face/eyes/iris → pose → gaze-ray → screen intersection; live distance; point-and-click calibration.</p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"><b>Problem:</b> Imprecise gaze & presence signals.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> 3D head/eye model + calibration loop.</li><li data-anim="fade-up-sm"><b>Proof:</b> Real-time gaze-ray intersection on-device.</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/outersense" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://outersense.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">3D head/eye model → gaze-ray → screen intersection & calibration (presence-aware UI).</p>
+            <div class="bp-content" id="bp-os-purpose"><b>Purpose:</b> Enable presence-aware UIs via accurate real-time gaze + head pose.</div>
+            <div class="bp-content" id="bp-os-how"><b>How It Works:</b> Landmarks → 3D head/eye model → gaze ray intersection; drift calibration loop.</div>
+            <div class="bp-content" id="bp-os-roadmap"><b>Roadmap:</b> Calibration ✓ · Virtual webcam piping · Robotics overlay.</div>
+          </div>
+          <button class="bp-tag left" data-target="bp-os-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-os-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-os-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+      <!-- ========== Clippd ========== -->
+  <section class="section" id="clippd" aria-labelledby="h-cl" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="Clippd teaser" data-anim="slide-left fade-in">
+              <div class="skeleton"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%230A0C10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif' font-size='56' fill='%23E6EBF2' opacity='0.8'%3EClippd%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/clippd-1080.webm"},
+                       {"type":"video/mp4", "src":"media/clippd-1080.mp4"}
+                     ]'></video>
+              <div class="grain"></div>
+              <div class="hud">
+                <div class="tl">seg+depth</div>
+                <div class="tr">world-plane</div>
+                <div class="bl">06 / 07</div>
+                <div class="br">spatial logic</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>Segmentation</span></li>
+                <li><span>Depth Estimation</span></li>
+                <li><span>Plane Fit</span></li>
+                <li><span>Geometry Map</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>V1 basic</b></span>
+              <span class="k" data-anim="fade-up-sm">Focus: <b>spatial grounding</b></span>
+            </div>
+          </div>
+          <div class="project-details-container">
+            <h2 id="h-cl" data-reveal-words data-anim="fade-up-sm">Clippd — video scene physics pipeline</h2>
+            <p class="lede" data-anim="fade-up-sm">Segmentation + MiDaS depth + plane estimation → **geometry map** for downstream causal sims.</p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"><b>Problem:</b> Raw video lacks structured spatial context.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> Seg + depth + plane merged geometry map.</li><li data-anim="fade-up-sm"><b>Proof:</b> Exportable map powering downstream sims.</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/clippd" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://clippd.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">Seg+depth+plane → geometry map; toward multi-object tracking + simulation export.</p>
+            <div class="bp-content" id="bp-cl-purpose"><b>Purpose:</b> Derive structured spatial context from plain video for causal reasoning.</div>
+            <div class="bp-content" id="bp-cl-how"><b>How It Works:</b> Run segmentation + depth + plane fit → merge into geometry map accessible to downstream modules.</div>
+            <div class="bp-content" id="bp-cl-roadmap"><b>Roadmap:</b> Mapping ✓ · Multi-object tracking · Export to Tessellarity.</div>
+          </div>
+          <button class="bp-tag left" data-target="bp-cl-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-cl-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-cl-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+      <!-- ========== Xela Themes ========== -->
+  <section class="section" id="xelathemes" aria-labelledby="h-xt" data-reveal>
+        <div class="split">
+          <svg class="bp-lines" aria-hidden="true"></svg>
+          <div>
+            <figure class="media-shell" aria-label="Xela Themes teaser" data-anim="slide-right fade-in">
+              <div class="skeleton"></div>
+              <video preload="none" autoplay muted loop
+                     poster="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Crect width='100%25' height='100%25' fill='%230A0C10'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif' font-size='56' fill='%23E6EBF2' opacity='0.8'%3EXela%20Themes%3C/text%3E%3C/svg%3E"
+                     data-sources='[
+                       {"type":"video/webm","src":"media/xela-themes-1080.webm"},
+                       {"type":"video/mp4", "src":"media/xela-themes-1080.mp4"}
+                     ]'></video>
+              <div class="grain"></div>
+              <div class="hud">
+                <div class="tl">HUD-clean palette</div>
+                <div class="tr">deterministic shots</div>
+                <div class="bl">07 / 07</div>
+                <div class="br">xela</div>
+              </div>
+              <ul class="bp" aria-label="Blueprint labels">
+                <li><span>Token System</span></li>
+                <li><span>Scripted Shots</span></li>
+                <li><span>Deterministic Windows</span></li>
+                <li><span>CI Export</span></li>
+              </ul>
+            </figure>
+            <div class="meta" data-anim="fade-up-sm">
+              <span class="k" data-anim="fade-up-sm">Status: <b>Active</b></span>
+              <span class="k" data-anim="fade-up-sm">Shots: <b>scripted</b></span>
+            </div>
+          </div>
+          <div>
+            <h2 id="h-xt" data-reveal-words data-anim="fade-up-sm">Xela Themes — world-class theme boilerplate</h2>
+            <p class="lede" data-anim="fade-up-sm">Fast iterate themes; <strong>XELA Shots</strong> opens Code, applies profiles, navigates canonical views, exports posters. Consistency &gt; flash.</p>
+            <ul class="pbp" data-anim="fade-up-sm stagger-fast"><li data-anim="fade-up-sm"><b>Problem:</b> Theme iteration slow & inconsistent artifacts.</li><li data-anim="fade-up-sm"><b>Breakthrough:</b> Scripted shots rig + token boilerplate.</li><li data-anim="fade-up-sm"><b>Proof:</b> Deterministic posters across variants.</li></ul>
+            <div class="actions" data-anim="fade-up-sm">
+              <a class="btn" data-anim="scale-in" href="https://github.com/yourusername/xela-themes" target="_blank" rel="noopener">View Repo</a>
+              <a class="btn" data-anim="scale-in" href="https://xela-themes.dev" target="_blank" rel="noopener">View Landing Page</a>
+            </div>
+            <p class="note" data-anim="fade-up-sm">Theme tokens + scripted shots rig → consistent artifacts (service angle).</p>
+            <div class="bp-content" id="bp-xt-purpose"><b>Purpose:</b> Ship high-fidelity editor themes fast with deterministic shot artifacts.</div>
+            <div class="bp-content" id="bp-xt-how"><b>How It Works:</b> Boilerplate sets sane tokens/variants; scripted shots pipeline sizes windows, navigates fixtures, exports posters.</div>
+            <div class="bp-content" id="bp-xt-roadmap"><b>Roadmap:</b> Boilerplate ✓ · Shots rig ✓ · SaaS queue concept.</div>
+          </div>
+          <button class="bp-tag left" data-target="bp-xt-purpose" data-anim="fade-in" data-anim-extra-delay="120"><span>Purpose</span></button>
+          <button class="bp-tag right" data-target="bp-xt-how" data-anim="fade-in" data-anim-extra-delay="180"><span>How&nbsp;It&nbsp;Works</span></button>
+          <button class="bp-tag left" data-target="bp-xt-roadmap" data-anim="fade-in" data-anim-extra-delay="240"><span>Roadmap</span></button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer data-anim="fade-in">
+      <span data-anim="fade-up-sm">© 2025 cybrdelic</span>
+      <span data-anim="fade-up-sm" data-anim-extra-delay="80"><a href="#" id="unmute">Unmute active</a> • <a href="#" id="reload">Reload active</a></span>
+    </footer>
+  </div>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <!-- Core lightweight JS -->
+  <script src="js/core.js" defer></script>
+  <!-- Async load full CSS + feature bundle -->
+  <script type="module">
+    // Load full stylesheet after idle (or fallback timeout)
+    function loadCSS(){
+      if(document.getElementById('full-css')) return;
+      const l=document.createElement('link'); l.id='full-css'; l.rel='stylesheet'; l.href='css/main.css';
+      document.head.appendChild(l);
+    }
+    if('requestIdleCallback' in window){ requestIdleCallback(loadCSS,{timeout:1800}); } else { setTimeout(loadCSS,180); }
+    // Defer heavy feature script
+    function loadFeatures(){ import('./js/main.js'); }
+  if('requestIdleCallback' in window){ requestIdleCallback(loadFeatures,{timeout:2500}); } else { window.addEventListener('load', loadFeatures, { once: true }); }
+  // Background nanobot fabric loader (isolated)
+    function loadNanoFabric(){
+      // Try high-density WebGL variant first
+      import('./js/nanofabric-webgl.js').catch(()=>import('./js/nanobot-fabric.js').catch(()=>{}));
+    }
+    if('requestIdleCallback' in window){ requestIdleCallback(loadNanoFabric,{timeout:3200}); } else { window.addEventListener('load', loadNanoFabric, { once: true }); }
+  </script>
+</body>
+</html>

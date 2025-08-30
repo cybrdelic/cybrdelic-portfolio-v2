@@ -1,0 +1,111 @@
+/* =====================================================================
+	Navigation Layer
+	- Horizontal tab nav with animated indicator pill
+	===================================================================== */
+
+nav.nav {
+	position: relative;
+	z-index: 5;
+	padding: 8px var(--pad-x);
+}
+
+/* Tabs container */
+.tabs {
+	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	gap: 10px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	padding-bottom: 4px; /* space for snap hint */
+}
+
+/* Fade edges hint (progressive enhancement) */
+.tabs::before,
+.tabs::after {
+	content: "";
+	position: sticky;
+	top: 0;
+	width: 28px;
+	pointer-events: none;
+	z-index: 2;
+	background: linear-gradient(90deg, var(--bg-0), transparent);
+}
+.tabs::after { background: linear-gradient(270deg, var(--bg-0), transparent); right: 0; margin-left: auto; }
+.tabs::before { left: 0; }
+@supports (mask: linear-gradient(#000,#000)) {
+	.tabs::before { background: none; mask: linear-gradient(90deg,#000,transparent); background: var(--bg-0); }
+	.tabs::after { background: none; mask: linear-gradient(270deg,#000,transparent); background: var(--bg-0); }
+}
+
+/* Hide scrollbar (progressive enhancement) */
+@supports (scrollbar-width: none) {
+	.tabs { scrollbar-width: none; }
+}
+
+.tabs::-webkit-scrollbar { display: none; height: 0; width: 0; }
+
+/* Individual tab link */
+.tab {position:relative;display:inline-block;padding:8px 12px;border-radius:999px;font:var(--fw-medium) var(--step--1)/1.15 var(--font-sys);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid var(--line);background:var(--card-bg);transition:color .35s,border-color .35s,background .4s;scroll-snap-align:start;}
+
+.tab:is(:hover, :focus-visible) {
+	color: var(--fg);
+	border-color: var(--accent);
+}
+
+.tab:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.tab:active { transform: translateY(1px); }
+
+.tab[aria-current="true"] {
+	color: var(--fg);
+	border-color: var(--accent);
+}
+
+/* Animated indicator pill */
+.nav-indicator {
+	--ni-h: calc(100% - 4px);
+	position: absolute;
+	top: 2px;
+	height: var(--ni-h);
+	border-radius: 999px;
+	background: linear-gradient(135deg, var(--accent) 0%, color-mix(in oklab, var(--accent) 40%, transparent) 100%);
+	opacity: .14;
+	box-shadow:
+		0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent) inset,
+		0 4px 18px -10px var(--accent);
+	pointer-events: none;
+	transform: translate3d(var(--ni-x,0), 0, 0);
+	width: var(--ni-w,0);
+	transition:
+		width .45s var(--ease-robotic),
+		transform .55s var(--ease-robotic),
+		opacity .35s var(--ease-robotic);
+}
+
+.tabs:has(.tab:focus-visible) .nav-indicator { opacity: .3; }
+.tabs:not(:has(.tab[aria-current="true"])) .nav-indicator { opacity: 0; }
+
+/* Compact touch targets on very narrow landscape devices */
+@media (orientation: landscape) and (max-height: 460px) {
+	.tab { padding: 6px 10px; font-size: 11px; }
+}
+
+/* When safe-area insets present, ensure fade edges respect them */
+@supports (padding: max(0px)) {
+	.tabs::before { padding-left: env(safe-area-inset-left); }
+	.tabs::after { padding-right: env(safe-area-inset-right); }
+}
+
+/* Sticky mobile select for quick jump navigation */
+@media (max-width:600px) {
+	.mobile-nav-select { position: sticky; top: 4px; z-index: 40; background: rgba(10,12,16,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); background: color-mix(in oklab,var(--bg-0) 88%,transparent); }
+	.masthead nav.nav { padding-bottom: 4px; }
+}
+
+/* Hide nav indicator entirely on very small screens where tabs are hidden */
+@media (max-width:600px) { .nav-indicator { display: none; } }

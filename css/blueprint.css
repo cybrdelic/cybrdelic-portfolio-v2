@@ -1,0 +1,220 @@
+/* =====================================================================
+	Blueprint Layer
+	- Positional tags + flyouts
+	- Per-project vertical positioning
+	- SVG connector paths & animations
+	- Active section scoping
+	===================================================================== */
+
+/* Blueprint tag button */
+/* color-mix guarded: provide fallback color first */
+.bp-tag {position:absolute;--y:50%;top:var(--y);padding:4px 10px 3px;font:var(--fw-semi) var(--step--1)/1.25 var(--font-sys);letter-spacing:.14em;text-transform:uppercase;background:transparent;color:rgba(185,205,255,.82);border:none;cursor:pointer;display:flex;align-items:flex-end;gap:0;pointer-events:auto;opacity:0;transition:opacity .5s var(--ease-robotic) .02s,filter .5s var(--ease-robotic);white-space:nowrap;}
+
+@supports (color: color-mix(in oklab,var(--accent) 82%,var(--fg))) {
+	.bp-tag { color: color-mix(in oklab, var(--accent) 78%, var(--fg)); }
+}
+
+/* Active section exposes tags */
+.section.active-project .bp-tag { opacity: 1; }
+
+/* Hide & disable blueprint tags on non-active sections */
+.section:not(.active-project) .bp-tag { opacity: 0; pointer-events: none; }
+.section:not(.active-project) .bp-tag .fly { display: none !important; }
+
+html.debug-bp .bp-tag { opacity: 1 !important; }
+
+.bp-tag span {
+	position: relative;
+	display: inline-block;
+	padding-bottom: 2px;
+}
+
+.bp-tag span::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: currentColor;
+	opacity: .8;
+}
+
+.bp-tag::before {
+	content: "";
+	position: absolute;
+	width: var(--len,180px);
+	height: 1px;
+	transform-origin: 0 0;
+	transform: rotate(var(--rot,0deg));
+	opacity: .65;
+	will-change: transform, width;
+	pointer-events: none;
+	box-shadow: 0 0 0 0 rgba(123,199,255,0);
+	transition: box-shadow .6s;
+}
+
+.bp-tag.left { left: -170px; padding-left: 0; flex-direction: row-reverse; }
+.bp-tag.left::before { background: linear-gradient(90deg, currentColor 0%, transparent 100%); top: calc(100% - 2px); left: 100%; }
+
+.bp-tag.right { right: -170px; padding-right: 0; flex-direction: row; }
+.bp-tag.right::before { background: linear-gradient(90deg, transparent 0%, currentColor 100%); top: calc(100% - 2px); right: 100%; }
+
+.bp-tag[data-target$='-how']::before { display: none; }
+
+.bp-tag:focus-visible { outline: 1px dashed currentColor; outline-offset: 4px; }
+
+.bp-tag .fly {position:absolute;top:100%;left:50%;margin-top:6px;translate:-50% 0;background:none;border:none;padding:0;font:var(--fw-regular) var(--step--1)/1.42 var(--font-sys);display:none;width:auto;min-width:0;max-width:300px;z-index:10;overflow-wrap:break-word;white-space:normal;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .3s var(--ease-robotic),transform .42s var(--ease-robotic);}
+
+/* Accent rule + subtle backdrop hint (not a box) */
+.bp-tag .fly::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	top: 0.25em;
+	width: 42px;
+	height: 1px;
+	background: linear-gradient(90deg, var(--accent), color-mix(in oklab,var(--accent) 30%,transparent));
+	opacity: .65;
+}
+
+.bp-tag .fly b { font-weight: 600; letter-spacing: .03em; }
+
+/* Inner micro-typography */
+.bp-fly-inner {--fly-fg:color-mix(in oklab,var(--fg) 85%,transparent);--fly-muted:color-mix(in oklab,var(--fg) 55%,transparent);color:var(--fly-fg);font:420 var(--step--1)/1.42 var(--font-sys);letter-spacing:.015em;text-align:center;padding:6px 4px 4px;}
+.bp-fly-inner b { color: var(--accent); font-weight: 560; letter-spacing: .05em; }
+.bp-fly-inner em { font-style: normal; color: var(--fly-muted); }
+.bp-fly-inner strong { font-weight: 600; }
+.bp-fly-inner p { margin: 0 0 4px; }
+.bp-fly-inner p:last-child { margin-bottom: 0; }
+
+/* ================= Roadmap timeline (flyout micro-component) ================= */
+.roadmap { --rm-gap: 6px; --rm-line: color-mix(in oklab,var(--accent) 32%,transparent); font:var(--fw-regular) var(--step--1)/1.3 var(--font-sys); }
+.roadmap-tl { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: var(--rm-gap); position: relative; }
+.roadmap-tl::before { content:""; position: absolute; left: 10px; top: 2px; bottom: 2px; width:1px; background: linear-gradient(180deg,var(--rm-line),transparent); }
+.rm-item { display: grid; grid-template-columns: 20px 1fr; align-items: flex-start; column-gap: 6px; }
+.rm-bullet { width:14px; height:14px; border-radius:50%; border:1px solid var(--rm-line); display:block; position:relative; top:1px; background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.15)); }
+.rm-item.done .rm-bullet { background: var(--accent); border-color: var(--accent); }
+.rm-item.done .rm-bullet::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(255,255,255,.1)); mix-blend-mode:overlay; border-radius:50%; }
+.rm-item.done .rm-bullet::before { content:""; position:absolute; left:3px; top:3px; width:6px; height:6px; border:2px solid var(--bg-0); border-top:none; border-left:none; transform:rotate(45deg); }
+.rm-item.pending .rm-bullet { background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.15), rgba(255,255,255,0) 70%); }
+.rm-body { display:grid; gap:2px; }
+.rm-title { font: var(--fw-bold) 10px/1.15 var(--font-sys); letter-spacing:.11em; text-transform:uppercase; color: var(--accent); }
+@supports (color: color-mix(in oklab,var(--accent) 70%, var(--fg))) {
+	.rm-title { color: color-mix(in oklab,var(--accent) 70%, var(--fg)); }
+}
+.rm-note { font-size:10px; line-height:1.25; letter-spacing:.02em; color: var(--mute); font-weight:var(--fw-medium); }
+@supports (color: color-mix(in oklab,var(--fg) 60%,transparent)) {
+	.rm-note { color: color-mix(in oklab,var(--fg) 60%,transparent); }
+}
+
+.bp-tag .fly b { font-weight: 600; letter-spacing: .04em; }
+
+.bp-content { display: none; }
+
+@media (max-width: 1080px) { .bp-tag { display: none; } }
+
+/* Progressive enhancement: show simplified blueprint tags on medium-large widths where space allows */
+@media (min-width: 1081px) and (max-width: 1320px) {
+	/* Slightly pull tags closer to media to avoid horizontal scroll risk */
+	.bp-tag.left { left: -150px; }
+	.bp-tag.right { right: -150px; }
+}
+
+/* Ultra-wide screens: extend connector length subtly for visual balance */
+@media (min-width: 1800px) {
+	.bp-tag.left { left: -190px; }
+	.bp-tag.right { right: -190px; }
+	.bp-tag::before { --len: 210px; }
+}
+
+/* High zoom / reduced effective width (detect via large font-size root) */
+@media (min-width: 1081px) and (max-width: 1320px) and (min-resolution: 2dppx) {
+	/* When user zooms text heavily, hide tags to prevent overlap */
+	:root { --_bp-zoom-threshold: 1; }
+	html[data-zoom='high'] .bp-tag { display: none; }
+}
+
+/* Per-project vertical positioning */
+#demosnap .bp-tag:nth-of-type(1) { --y:16%; }
+#demosnap .bp-tag:nth-of-type(2) { --y:48%; }
+#demosnap .bp-tag:nth-of-type(3) { --y:78%; }
+
+#commitaura .bp-tag:nth-of-type(1) { --y:18%; }
+#commitaura .bp-tag:nth-of-type(2) { --y:50%; }
+#commitaura .bp-tag:nth-of-type(3) { --y:80%; }
+
+#jjugg .bp-tag:nth-of-type(1) { --y:20%; }
+#jjugg .bp-tag:nth-of-type(2) { --y:52%; }
+#jjugg .bp-tag:nth-of-type(3) { --y:82%; }
+
+#tessellarity .bp-tag:nth-of-type(1) { --y:18%; }
+#tessellarity .bp-tag:nth-of-type(2) { --y:50%; }
+#tessellarity .bp-tag:nth-of-type(3) { --y:80%; }
+
+#outersense .bp-tag:nth-of-type(1) { --y:22%; }
+#outersense .bp-tag:nth-of-type(2) { --y:54%; }
+#outersense .bp-tag:nth-of-type(3) { --y:82%; }
+
+#clippd .bp-tag:nth-of-type(1) { --y:19%; }
+#clippd .bp-tag:nth-of-type(2) { --y:51%; }
+#clippd .bp-tag:nth-of-type(3) { --y:81%; }
+
+#xelathemes .bp-tag:nth-of-type(1) { --y:21%; }
+#xelathemes .bp-tag:nth-of-type(2) { --y:53%; }
+#xelathemes .bp-tag:nth-of-type(3) { --y:83%; }
+
+/* Interactive expansion */
+.bp-tag.show { filter: brightness(1.12); }
+.bp-tag.show::before { box-shadow: 0 0 0 1px color-mix(in oklab,var(--accent) 55%,transparent), 0 0 14px -4px color-mix(in oklab,var(--accent) 75%,transparent); }
+.bp-tag.show .fly {
+	display: block;
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Enhanced SVG connector layer */
+html.svg-connectors .bp-tag::before { display: none; }
+
+.bp-lines {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	overflow: visible;
+}
+
+.bp-lines path {
+	fill: none;
+	stroke: color-mix(in oklab, var(--accent) 62%, transparent);
+	stroke-width: 1.1;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: .55;
+	filter: drop-shadow(0 0 3px color-mix(in oklab,var(--accent) 24%,transparent));
+	transition: stroke .4s, opacity .45s;
+}
+
+.bp-lines path.active { stroke: var(--accent); opacity: .9; animation: bp-draw .6s var(--ease-robotic) both; }
+
+@keyframes bp-draw { from { stroke-dashoffset: var(--path-len,120); } to { stroke-dashoffset: 0; } }
+
+/* Enhanced gradient + glow + flow */
+html.svg-connectors .bp-lines .bp-connector { stroke-width: 1.3; stroke-linecap: round; mix-blend-mode: screen; }
+html.svg-connectors .bp-lines .bp-connector-glow { stroke: url(#bp-grad); stroke-width: 2.4; opacity: .15; mix-blend-mode: screen; }
+html.svg-connectors .bp-lines .bp-connector.flow { animation: bp-flow 9s linear infinite; }
+@keyframes bp-flow { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -360; } }
+html.svg-connectors .bp-lines path.active.flow { animation: bp-draw .55s var(--ease-robotic) both, bp-flow 9s linear infinite .55s; }
+
+/* Hover amplify */
+.section.active-project .bp-tag:hover ~ .bp-lines .bp-connector.active {
+	filter: drop-shadow(0 0 5px color-mix(in oklab,var(--accent) 50%,transparent));
+}
+
+/* Visibility control: only show connectors for active project section */
+.section:not(.active-project) .bp-lines { opacity: 0; transition: opacity .35s var(--ease-robotic); pointer-events: none; }
+
+.section.active-project .bp-lines { opacity: 1; transition: opacity .35s var(--ease-robotic); }
+
+.section:not(.active-project) .bp-lines path { stroke-dashoffset: var(--path-len,200); transition: stroke-dashoffset .5s var(--ease-robotic), opacity .3s var(--ease-robotic); }
