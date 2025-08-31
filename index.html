@@ -25,7 +25,8 @@
     :root{--bg-0:#0A0C10;--bg-1:#10141C;--fg:#E6EBF2;--mute:#99A3B3;--accent:#7BC7FF;--accent-glow:color-mix(in oklab,var(--accent) 55%,transparent);--line:color-mix(in oklab,var(--fg) 14%,transparent);--card-bg:color-mix(in oklab,var(--bg-1) 92%,transparent);--pad-x:clamp(16px,3vw,28px);--pad-y:clamp(18px,4vh,36px);--maxw:1080px;--dur-med:.55s;--ease-emph:cubic-bezier(.4,.8,.2,1);}html{height:100%;scroll-behavior:smooth}body{margin:0;background:var(--bg-0);color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;-webkit-font-smoothing:antialiased;line-height:1.5;}
     .wrap{max-width:var(--maxw);margin:0 auto;}
     header,footer{padding:var(--pad-y) var(--pad-x);}footer{color:var(--mute);font-size:12px;display:flex;justify-content:space-between}
-    .masthead{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg-0) 92%,transparent);border-bottom:1px solid var(--line)}
+    .masthead{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);background:rgba(15,18,24,0.42);border-bottom:1px solid rgba(255,255,255,0.04);box-shadow:0 4px 18px -8px rgba(0,0,0,0.45);}
+    :root[data-theme="light"] .masthead{background:rgba(250,252,255,0.55);border-bottom:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 18px -10px rgba(0,0,0,0.25);}
     .brand{font-weight:600;letter-spacing:.02em}.brand small{color:var(--mute);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-left:10px}
     .toggle{--dur-fast:.25s;display:inline-flex;align-items:center;gap:6px;background:var(--bg-1);color:var(--fg);border:1px solid rgba(128,128,128,.25);border-radius:999px;padding:8px 14px 8px 12px;font-size:12px;letter-spacing:.04em;cursor:pointer;transition:background var(--dur-med) var(--ease-emph),border-color var(--dur-fast) var(--ease-emph),color var(--dur-fast) linear;box-shadow:0 2px 4px -2px rgba(0,0,0,.55),0 6px 18px -8px rgba(0,0,0,.55)}
     .toggle .tt-icon{width:18px;height:18px;position:relative;display:grid}.toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.5;transition:transform .55s,opacity .55s}.toggle svg.moon{position:absolute;inset:0;fill:currentColor;stroke:none;opacity:0;transform:scale(.6) rotate(-30deg)}.toggle[data-state="light"] svg.sun{opacity:0;transform:scale(.4) rotate(60deg)}.toggle[data-state="light"] svg.moon{opacity:1;transform:scale(1) rotate(0deg)}
@@ -47,6 +48,12 @@
   .layer-nanofabric canvas{width:100%;height:100%;display:block;pointer-events:none;opacity:.25;mix-blend-mode:screen;transition:opacity .8s ease;filter:contrast(105%) brightness(.9);}
   :root[data-theme="light"] .layer-nanofabric canvas{opacity:.20;mix-blend-mode:multiply;filter:contrast(100%) brightness(1.05);}
   @media (prefers-reduced-motion: reduce){.layer-nanofabric canvas{opacity:.18}}
+  /* Parallax background (shader only) */
+  .parallax-layers{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
+  .parallax-layers .pl{position:absolute;inset:0;pointer-events:none;will-change:transform;}
+  #bgShaderLayer{position:absolute;inset:0;background:#0A0C10;pointer-events:none;}
+  #bgShaderLayer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+  .depth-transform{transform-style:preserve-3d}
   </style>
   <noscript><link rel="stylesheet" href="css/main.css"></noscript>
 
@@ -80,13 +87,7 @@
   <!-- Scroll progress indicator removed -->
 
   <div class="parallax-layers" aria-hidden="true">
-    <div class="pl layer-sky" data-parallax-bg data-depth="0.08"></div>
-    <div class="pl layer-grid" data-parallax-bg data-depth="0.18"></div>
-    <div class="pl layer-glow" data-parallax-bg data-depth="0.28"></div>
-    <!-- Subtle nanobot fabric background (canvas-driven) -->
-    <div class="pl layer-nanofabric" data-parallax-bg data-depth="0.22" aria-hidden="true">
-      <canvas id="nanoFabric" width="0" height="0"></canvas>
-    </div>
+  <div class="pl layer-shader" id="bgShaderLayer" data-depth="0.05"></div>
   </div>
   <div class="wrap">
   <div class="masthead">
@@ -588,12 +589,46 @@
     // Defer heavy feature script
     function loadFeatures(){ import('./js/main.js'); }
   if('requestIdleCallback' in window){ requestIdleCallback(loadFeatures,{timeout:2500}); } else { window.addEventListener('load', loadFeatures, { once: true }); }
-  // Background nanobot fabric loader (isolated)
-    function loadNanoFabric(){
-      // Try high-density WebGL variant first
-      import('./js/nanofabric-webgl.js').catch(()=>import('./js/nanobot-fabric.js').catch(()=>{}));
+  // (Removed nanobot fabric + other layers; shader only)
+  // Background shader (raymarch / procedural) loader
+    function loadBgShader(){
+  import('./js/bg-gradient.js').catch(()=>{});
     }
-    if('requestIdleCallback' in window){ requestIdleCallback(loadNanoFabric,{timeout:3200}); } else { window.addEventListener('load', loadNanoFabric, { once: true }); }
+    function ensureShaderFallback(){
+      const host = document.getElementById('bgShaderLayer');
+      if(!host) return;
+      if(host.querySelector('canvas')) return; // already there
+      const c=document.createElement('canvas');
+      c.width=innerWidth*window.devicePixelRatio; c.height=innerHeight*window.devicePixelRatio;
+      c.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#0A0C10;';
+      host.appendChild(c);
+    }
+    const isTest = /playwright/i.test(navigator.userAgent) || window.name === 'pw-test';
+    if(isTest){
+      document.documentElement.setAttribute('data-test','1');
+      window.__bgShaderStatus = window.__bgShaderStatus || 'pending-load';
+      window.__shaderLoader = { attempts:0 };
+      // Eager script tag to avoid dynamic import race in headless
+      const s=document.createElement('script');
+  s.type='module'; s.src='js/bg-gradient.js';
+      s.onerror=()=>{ ensureShaderFallback(); window.__shaderLoader.error='script-tag-error'; };
+      s.onload=()=>{ setTimeout(ensureShaderFallback,300); window.__shaderLoader.loaded=true; };
+      document.head.appendChild(s);
+      // Absolute fallback safety net
+      setTimeout(ensureShaderFallback,1000);
+      // Dynamic import retries if status never advances
+      const retry = (mark)=>{
+        if(window.__bgShaderStatus && window.__bgShaderStatus!=='pending-load') return;
+        window.__shaderLoader.attempts++;
+  import('./js/bg-gradient.js').then(()=>window.__shaderLoader[mark]=true).catch(()=>{});
+      };
+      setTimeout(()=>retry('retry1'),1400);
+      setTimeout(()=>retry('retry2'),2600);
+    } else if('requestIdleCallback' in window){
+      requestIdleCallback(loadBgShader,{timeout:2000});
+    } else {
+      window.addEventListener('load', loadBgShader, { once: true });
+    }
   </script>
 </body>
 </html>

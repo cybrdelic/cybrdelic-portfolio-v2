@@ -6,9 +6,11 @@
   "description": "Automation scripts to record scrolling/theme toggle demo video of the landing page.",
   "scripts": {
     "install:playwright": "playwright install",
-    "demo:record": "node scripts/record-demo.mjs"
+    "demo:record": "node scripts/record-demo.mjs",
+    "test": "playwright test"
   },
   "devDependencies": {
-    "playwright": "^1.46.0"
+    "@playwright/test": "^1.46.0",
+    "serve": "^14.2.1"
   }
 }
