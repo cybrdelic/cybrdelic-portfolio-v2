@@ -1,0 +1,576 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic:
+    - generic: AUTOMATION
+    - generic: COGNITION
+    - generic: PERCEPTION
+    - generic: SIMULATION
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e5]:
+          - text: cybrdelic
+          - generic [ref=e6]: software engineer
+        - button "Toggle theme" [ref=e8] [cursor=pointer]:
+          - generic [ref=e9] [cursor=pointer]:
+            - img [ref=e10] [cursor=pointer]
+            - img [ref=e21] [cursor=pointer]
+          - generic [ref=e23] [cursor=pointer]: Dark
+      - navigation "nav" [ref=e24]:
+        - generic [ref=e25]:
+          - link "Overview" [ref=e26] [cursor=pointer]:
+            - /url: "#overview"
+          - link "DemoSnap" [ref=e27] [cursor=pointer]:
+            - /url: "#demosnap"
+          - link "CommitAura" [ref=e28] [cursor=pointer]:
+            - /url: "#commitaura"
+          - link "JJUGG" [ref=e29] [cursor=pointer]:
+            - /url: "#jjugg"
+          - link "Tessellarity" [ref=e30] [cursor=pointer]:
+            - /url: "#tessellarity"
+          - link "OuterSense" [ref=e31] [cursor=pointer]:
+            - /url: "#outersense"
+          - link "Clippd" [ref=e32] [cursor=pointer]:
+            - /url: "#clippd"
+          - link "Xela Themes" [ref=e33] [cursor=pointer]:
+            - /url: "#xelathemes"
+        - generic [ref=e34]: Jump to section
+        - combobox "Jump to section" [ref=e35]:
+          - option "Overview" [selected]
+          - option "DemoSnap"
+          - option "CommitAura"
+          - option "JJUGG"
+          - option "Tessellarity"
+          - option "OuterSense"
+          - option "Clippd"
+          - option "Xela Themes"
+    - main [ref=e36]:
+      - region "Shipping resilient web platforms & exploratory R&D" [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - link "Explore Work" [ref=e40] [cursor=pointer]:
+              - /url: "#demosnap"
+            - link "Contact" [ref=e41] [cursor=pointer]:
+              - /url: mailto:studio@cybrdelic.dev
+          - heading "Shipping resilient web platforms & exploratory R&D" [level=1] [ref=e42]
+          - paragraph [ref=e43]: I build and evolve production web applications (ATS, contractor ops, internal tools) while prototyping visualization, automation & sensing ideas—balancing domain clarity, performance budgets, DX, and maintainability.
+          - generic "Core pillars" [ref=e44]:
+            - generic [ref=e45]:
+              - generic [ref=e46]: Domain Platforms
+              - generic [ref=e47]: Clear bounded models
+            - generic [ref=e48]:
+              - generic [ref=e49]: Data & Integrations
+              - generic [ref=e50]: Idempotent + observable
+            - generic [ref=e51]:
+              - generic [ref=e52]: DX & Tooling
+              - generic [ref=e53]: Velocity past month 6
+            - generic [ref=e54]:
+              - generic [ref=e55]: Observability & Quality
+              - generic [ref=e56]: Tracing, tests, SLOs
+            - generic [ref=e57]:
+              - generic [ref=e58]: R&D / Visualization
+              - generic [ref=e59]: Prototypes that inform
+          - generic "Signals / metrics" [ref=e60]:
+            - generic [ref=e61]:
+              - generic [ref=e62]: <200ms
+              - generic [ref=e63]: P95 core actions
+            - generic [ref=e64]:
+              - generic [ref=e65]: Zero
+              - generic [ref=e66]: Flaky test tolerance
+            - generic [ref=e67]:
+              - generic [ref=e68]: Weekly
+              - generic [ref=e69]: Ship cadence
+            - generic [ref=e70]:
+              - generic [ref=e71]: Dual
+              - generic [ref=e72]: Prod + R&D track
+          - list "Representative strengths" [ref=e73]:
+            - listitem [ref=e74]:
+              - generic [ref=e75]: Domain refactors
+              - generic [ref=e76]: — reduce divergence
+            - listitem [ref=e77]:
+              - generic [ref=e78]: Integration hardening
+              - generic [ref=e79]: — retries + idempotency
+            - listitem [ref=e80]:
+              - generic [ref=e81]: Feature flags & previews
+              - generic [ref=e82]: — safe iteration
+            - listitem [ref=e83]:
+              - generic [ref=e84]: Visualization prototypes
+              - generic [ref=e85]: — guide product bets
+      - region "DemoSnap — studio-tight teasers, no timeline" [ref=e86]:
+        - generic [ref=e87]:
+          - img [ref=e88]
+          - generic [ref=e89]:
+            - figure "DemoSnap teaser" [ref=e90]:
+              - generic [ref=e92]:
+                - generic [ref=e93]: Wikipedia Deep Dive
+                - generic [ref=e94]: DOF + Inertia
+                - generic [ref=e95]: 01 / 07
+                - generic [ref=e96]: demosnap
+              - list "Blueprint labels" [ref=e97]:
+                - listitem [ref=e98]:
+                  - generic [ref=e99]: Deterministic Compositor
+                - listitem [ref=e100]:
+                  - generic [ref=e101]: Focus Cues & DOF
+                - listitem [ref=e102]:
+                  - generic [ref=e103]: Cursor Inertia Track
+                - listitem [ref=e104]:
+                  - generic [ref=e105]: HUD Discipline
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - text: "Status:"
+                - generic [ref=e108]: Prototype
+              - generic [ref=e109]:
+                - text: "Focus:"
+                - generic [ref=e110]: UI teasers
+              - generic [ref=e111]:
+                - text: "Latency target:"
+                - generic [ref=e112]: < 10ms HUD
+          - generic [ref=e113]:
+            - heading "DemoSnap — studio-tight teasers, no timeline" [level=2] [ref=e114]
+            - paragraph [ref=e115]:
+              - text: Script a flow (search, tab, hover, select), get a
+              - strong [ref=e116]: cinematic
+              - text: teaser with
+              - strong [ref=e117]: HUD-clean
+              - text: overlays.
+              - emphasis [ref=e118]: Motion lives inside the media; page stays quiet.
+            - list [ref=e119]:
+              - listitem [ref=e120]:
+                - generic [ref=e121]: "Problem:"
+                - text: Manual timeline editing & style drift.
+              - listitem [ref=e122]:
+                - generic [ref=e123]: "Breakthrough:"
+                - text: Deterministic compositor from scripted IR.
+              - listitem [ref=e124]:
+                - generic [ref=e125]: "Proof:"
+                - emphasis [ref=e126]: Sub-10ms HUD
+                - text: ", zero timeline scrubbing."
+            - generic [ref=e127]:
+              - link "View Repo" [ref=e128] [cursor=pointer]:
+                - /url: https://github.com/yourusername/demosnap
+              - link "View Landing Page" [ref=e129] [cursor=pointer]:
+                - /url: https://demosnap.dev
+            - paragraph [ref=e130]: Focus cues, DOF, inertia & cursor tracks — deterministic, timeline-free compositor.
+            - generic [ref=e131]:
+              - generic [ref=e132]: "Purpose:"
+              - text: "Replace manual timeline editing with a deterministic compositor: scripted flows → cinematic teaser (HUD discipline, quiet chrome)."
+            - generic [ref=e133]:
+              - generic [ref=e134]: "How It Works:"
+              - text: Playwright flow IR → event stream → FFmpeg/WebCodecs passes (focus cue, DOF, inertia, cursor) with style guardrails + theme parity.
+            - generic "Roadmap" [ref=e136]:
+              - paragraph [ref=e137]:
+                - generic [ref=e138]: Roadmap
+              - list [ref=e139]:
+                - listitem [ref=e140]:
+                  - generic [ref=e141]:
+                    - generic [ref=e142]: DSL v2
+                    - generic [ref=e143]: Core expressive syntax shipped
+                - listitem [ref=e144]:
+                  - generic [ref=e145]:
+                    - generic [ref=e146]: Stitcher & Title Cards
+                    - generic [ref=e147]: Automatic scene joins + branded intro
+                - listitem [ref=e148]:
+                  - generic [ref=e149]:
+                    - generic [ref=e150]: Key‑Moment Detector
+                    - generic [ref=e151]: Heuristic + ML scoring for cuts
+                - listitem [ref=e152]:
+                  - generic [ref=e153]:
+                    - generic [ref=e154]: 3D Framing Preset
+                    - generic [ref=e155]: Depth cues / camera easing pack
+          - button "Purpose" [ref=e156]:
+            - generic [ref=e157]: Purpose
+          - button "How It Works" [ref=e158]:
+            - generic [ref=e159]: How It Works
+          - button "Roadmap" [ref=e160]:
+            - generic [ref=e161]: Roadmap
+      - region "CommitAura — zero-friction commit messages" [ref=e162]:
+        - generic [ref=e163]:
+          - img [ref=e164]
+          - generic [ref=e165]:
+            - figure "CommitAura teaser" [ref=e166]:
+              - generic [ref=e168]:
+                - generic [ref=e169]: git diff → context
+                - generic [ref=e170]: LLM craft
+                - generic [ref=e171]: 02 / 07
+                - generic [ref=e172]: cargo install
+              - list "Blueprint labels" [ref=e173]:
+                - listitem [ref=e174]:
+                  - generic [ref=e175]: Diff Parser
+                - listitem [ref=e176]:
+                  - generic [ref=e177]: Tonal Sampling
+                - listitem [ref=e178]:
+                  - generic [ref=e179]: Guardrails Engine
+                - listitem [ref=e180]:
+                  - generic [ref=e181]: Offline Templates
+            - generic [ref=e182]:
+              - generic [ref=e183]:
+                - text: "Status:"
+                - generic [ref=e184]: Live
+              - generic [ref=e185]:
+                - text: "Scope:"
+                - generic [ref=e186]: commit msg
+              - generic [ref=e187]:
+                - text: "Fallback:"
+                - generic [ref=e188]: offline templates
+          - generic [ref=e189]:
+            - heading "CommitAura — zero-friction commit messages" [level=2] [ref=e190]
+            - paragraph [ref=e191]:
+              - text: Reads staged hunks + last N commits; emits
+              - strong [ref=e192]: tight, conventional
+              - text: messages. No bikeshedding.
+            - list [ref=e193]:
+              - listitem [ref=e194]:
+                - generic [ref=e195]: "Problem:"
+                - text: Inconsistent commit tone & missed context.
+              - listitem [ref=e196]:
+                - generic [ref=e197]: "Breakthrough:"
+                - text: Diff + tone sampling + guardrails.
+              - listitem [ref=e198]:
+                - generic [ref=e199]: "Proof:"
+                - text: 100% conv spec adherence (offline fallback).
+            - generic [ref=e200]:
+              - link "View Repo" [ref=e201] [cursor=pointer]:
+                - /url: https://github.com/yourusername/commitaura
+              - link "View Landing Page" [ref=e202] [cursor=pointer]:
+                - /url: https://commitaura.dev
+            - paragraph [ref=e203]: Parses staged diff + last commits → tone-matched conventional message (LLM or offline templates).
+            - generic [ref=e204]:
+              - generic [ref=e205]: "Purpose:"
+              - text: Eliminate friction + style drift; ensure every commit message fits team conventions automatically.
+            - generic [ref=e206]:
+              - generic [ref=e207]: "How It Works:"
+              - text: Parse staged diff → summarize hunks; sample last commits → tone profile; LLM or offline rules emit guarded subject/body.
+            - generic [ref=e208]:
+              - generic [ref=e209]: "Roadmap:"
+              - text: Story mode ✓ · Multi-repo memory · Conv commit autofix.
+          - button "Purpose" [ref=e210]:
+            - generic [ref=e211]: Purpose
+          - button "How It Works" [ref=e212]:
+            - generic [ref=e213]: How It Works
+          - button "Roadmap" [ref=e214]:
+            - generic [ref=e215]: Roadmap
+      - region "JJUGG — local job-tracking with teeth" [ref=e216]:
+        - generic [ref=e217]:
+          - img [ref=e218]
+          - generic [ref=e219]:
+            - figure "JJUGG teaser" [ref=e220]:
+              - generic [ref=e222]:
+                - generic [ref=e223]: Userscript capture
+                - generic [ref=e224]: Email ingest
+                - generic [ref=e225]: 03 / 07
+                - generic [ref=e226]: offline
+              - list "Blueprint labels" [ref=e227]:
+                - listitem [ref=e228]:
+                  - generic [ref=e229]: Userscript Capture
+                - listitem [ref=e230]:
+                  - generic [ref=e231]: Normalization Schema
+                - listitem [ref=e232]:
+                  - generic [ref=e233]: Email Tagging Agent
+                - listitem [ref=e234]:
+                  - generic [ref=e235]: Insight Dashboards
+            - generic [ref=e236]:
+              - generic [ref=e237]:
+                - text: "Status:"
+                - generic [ref=e238]: Alpha
+              - generic [ref=e239]:
+                - text: "Storage:"
+                - generic [ref=e240]: local DB
+              - generic [ref=e241]:
+                - text: "Privacy:"
+                - generic [ref=e242]: Local-first
+          - generic [ref=e243]:
+            - heading "JJUGG — local job-tracking with teeth" [level=2] [ref=e244]
+            - paragraph [ref=e245]: Userscript scrapes submissions → cleans → stores locally. Email agent tracks replies → dashboards, pipeline, prep.
+            - list [ref=e246]:
+              - listitem [ref=e247]:
+                - generic [ref=e248]: "Problem:"
+                - text: Fragmented job data & privacy risk.
+              - listitem [ref=e249]:
+                - generic [ref=e250]: "Breakthrough:"
+                - text: Local-first unified capture + email tagging.
+              - listitem [ref=e251]:
+                - generic [ref=e252]: "Proof:"
+                - text: One DB of every submission & reply.
+            - generic [ref=e253]:
+              - link "View Repo" [ref=e254] [cursor=pointer]:
+                - /url: https://github.com/yourusername/jjugg
+              - link "View Landing Page" [ref=e255] [cursor=pointer]:
+                - /url: https://jjugg.dev
+            - paragraph [ref=e256]: Capture → normalize → tag via email ingest → dashboards & insights (local-first).
+            - generic [ref=e257]:
+              - generic [ref=e258]: "Purpose:"
+              - text: "Personal ATS with real data: every submission + response unified, privacy intact."
+            - generic [ref=e259]:
+              - generic [ref=e260]: "How It Works:"
+              - text: Userscript logs form + JD → normalize schema; email agent tags stages; DB drives dashboards & timers.
+            - generic [ref=e261]:
+              - generic [ref=e262]: "Roadmap:"
+              - text: Ingest page ✓ · Offline autopilot · Resume variant tracking.
+          - button "Purpose" [ref=e263]:
+            - generic [ref=e264]: Purpose
+          - button "How It Works" [ref=e265]:
+            - generic [ref=e266]: How It Works
+          - button "Roadmap" [ref=e267]:
+            - generic [ref=e268]: Roadmap
+      - region "Tessellarity — WebGPU simulation kernel" [ref=e269]:
+        - generic [ref=e270]:
+          - img [ref=e271]
+          - generic [ref=e272]:
+            - figure "Tessellarity teaser" [ref=e273]:
+              - generic [ref=e275]:
+                - generic [ref=e276]: WGSL hot-reload
+                - generic [ref=e277]: MLS-MPM
+                - generic [ref=e278]: 04 / 07
+                - generic [ref=e279]: debug UIs
+              - list "Blueprint labels" [ref=e280]:
+                - listitem [ref=e281]:
+                  - generic [ref=e282]: Kernel Registry
+                - listitem [ref=e283]:
+                  - generic [ref=e284]: Inspector Stack
+                - listitem [ref=e285]:
+                  - generic [ref=e286]: Param Panels
+                - listitem [ref=e287]:
+                  - generic [ref=e288]: Hot Reload Safety
+            - generic [ref=e289]:
+              - generic [ref=e290]:
+                - text: "Status:"
+                - generic [ref=e291]: Alpha
+              - generic [ref=e292]:
+                - text: "Engine:"
+                - generic [ref=e293]: WebGPU
+              - generic [ref=e294]:
+                - text: "Focus:"
+                - generic [ref=e295]: fidelity
+          - generic [ref=e296]:
+            - heading "Tessellarity — WebGPU simulation kernel" [level=2] [ref=e297]
+            - paragraph [ref=e298]:
+              - text: Hot-reloadable WGSL kernels,
+              - strong [ref=e299]: world-class debug UI
+              - text: ", param registries, inspector overlays. Current lab:"
+              - strong [ref=e300]: MLS-MPM water
+              - text: .
+            - list [ref=e301]:
+              - listitem [ref=e302]:
+                - generic [ref=e303]: "Problem:"
+                - text: Slow iteration & opaque GPU passes.
+              - listitem [ref=e304]:
+                - generic [ref=e305]: "Breakthrough:"
+                - text: Safe hot-reload registry + inspectors.
+              - listitem [ref=e306]:
+                - generic [ref=e307]: "Proof:"
+                - text: Live kernel swap w/o losing state.
+            - generic [ref=e308]:
+              - link "View Repo" [ref=e309] [cursor=pointer]:
+                - /url: https://github.com/yourusername/tessellarity
+              - link "View Landing Page" [ref=e310] [cursor=pointer]:
+                - /url: https://tessellarity.dev
+            - paragraph [ref=e311]: Registry + inspector + hot-reload kernels; built for teaching fidelity (water lab).
+            - generic [ref=e312]:
+              - generic [ref=e313]: "Purpose:"
+              - text: "Engineering-grade sandbox: inspect passes, tweak params, teach simulation internals."
+            - generic [ref=e314]:
+              - generic [ref=e315]: "How It Works:"
+              - text: Kernel registry tracks pipelines/bind groups; hot-reload swaps WGSL safely; inspector overlays debug each pass.
+            - generic [ref=e316]:
+              - generic [ref=e317]: "Roadmap:"
+              - text: Water lab ✓ · Material labs WIP · Rigid bodies · Cloud batch sims.
+          - button "Purpose" [ref=e318]:
+            - generic [ref=e319]: Purpose
+          - button "How It Works" [ref=e320]:
+            - generic [ref=e321]: How It Works
+          - button "Roadmap" [ref=e322]:
+            - generic [ref=e323]: Roadmap
+      - region "OuterSense — 3D gaze + digital twin" [ref=e324]:
+        - generic [ref=e325]:
+          - img [ref=e326]
+          - generic [ref=e327]:
+            - figure "OuterSense teaser" [ref=e328]:
+              - generic [ref=e330]:
+                - generic [ref=e331]: 3D head/eyes
+                - generic [ref=e332]: gaze-ray
+                - generic [ref=e333]: 05 / 07
+                - generic [ref=e334]: calibration
+              - list "Blueprint labels" [ref=e335]:
+                - listitem [ref=e336]:
+                  - generic [ref=e337]: 3D Head Model
+                - listitem [ref=e338]:
+                  - generic [ref=e339]: Eye Pose Solver
+                - listitem [ref=e340]:
+                  - generic [ref=e341]: Gaze Ray Cast
+                - listitem [ref=e342]:
+                  - generic [ref=e343]: Calibration Loop
+            - generic [ref=e344]:
+              - generic [ref=e345]:
+                - text: "Status:"
+                - generic [ref=e346]: Near-complete
+              - generic [ref=e347]:
+                - text: "Uses:"
+                - generic [ref=e348]: presence-aware UI
+          - generic [ref=e349]:
+            - heading "OuterSense — 3D gaze + digital twin" [level=2] [ref=e350]
+            - paragraph [ref=e351]: Face/eyes/iris → pose → gaze-ray → screen intersection; live distance; point-and-click calibration.
+            - list [ref=e352]:
+              - listitem [ref=e353]:
+                - generic [ref=e354]: "Problem:"
+                - text: Imprecise gaze & presence signals.
+              - listitem [ref=e355]:
+                - generic [ref=e356]: "Breakthrough:"
+                - text: 3D head/eye model + calibration loop.
+              - listitem [ref=e357]:
+                - generic [ref=e358]: "Proof:"
+                - text: Real-time gaze-ray intersection on-device.
+            - generic [ref=e359]:
+              - link "View Repo" [ref=e360] [cursor=pointer]:
+                - /url: https://github.com/yourusername/outersense
+              - link "View Landing Page" [ref=e361] [cursor=pointer]:
+                - /url: https://outersense.dev
+            - paragraph [ref=e362]: 3D head/eye model → gaze-ray → screen intersection & calibration (presence-aware UI).
+            - generic [ref=e363]:
+              - generic [ref=e364]: "Purpose:"
+              - text: Enable presence-aware UIs via accurate real-time gaze + head pose.
+            - generic [ref=e365]:
+              - generic [ref=e366]: "How It Works:"
+              - text: Landmarks → 3D head/eye model → gaze ray intersection; drift calibration loop.
+            - generic [ref=e367]:
+              - generic [ref=e368]: "Roadmap:"
+              - text: Calibration ✓ · Virtual webcam piping · Robotics overlay.
+          - button "Purpose" [ref=e369]:
+            - generic [ref=e370]: Purpose
+          - button "How It Works" [ref=e371]:
+            - generic [ref=e372]: How It Works
+          - button "Roadmap" [ref=e373]:
+            - generic [ref=e374]: Roadmap
+      - region "Clippd — video scene physics pipeline" [ref=e375]:
+        - generic [ref=e376]:
+          - img [ref=e377]
+          - generic [ref=e378]:
+            - figure "Clippd teaser" [ref=e379]:
+              - generic [ref=e381]:
+                - generic [ref=e382]: seg+depth
+                - generic [ref=e383]: world-plane
+                - generic [ref=e384]: 06 / 07
+                - generic [ref=e385]: spatial logic
+              - list "Blueprint labels" [ref=e386]:
+                - listitem [ref=e387]:
+                  - generic [ref=e388]: Segmentation
+                - listitem [ref=e389]:
+                  - generic [ref=e390]: Depth Estimation
+                - listitem [ref=e391]:
+                  - generic [ref=e392]: Plane Fit
+                - listitem [ref=e393]:
+                  - generic [ref=e394]: Geometry Map
+            - generic [ref=e395]:
+              - generic [ref=e396]:
+                - text: "Status:"
+                - generic [ref=e397]: V1 basic
+              - generic [ref=e398]:
+                - text: "Focus:"
+                - generic [ref=e399]: spatial grounding
+          - generic [ref=e400]:
+            - heading "Clippd — video scene physics pipeline" [level=2] [ref=e401]
+            - paragraph [ref=e402]: Segmentation + MiDaS depth + plane estimation → **geometry map** for downstream causal sims.
+            - list [ref=e403]:
+              - listitem [ref=e404]:
+                - generic [ref=e405]: "Problem:"
+                - text: Raw video lacks structured spatial context.
+              - listitem [ref=e406]:
+                - generic [ref=e407]: "Breakthrough:"
+                - text: Seg + depth + plane merged geometry map.
+              - listitem [ref=e408]:
+                - generic [ref=e409]: "Proof:"
+                - text: Exportable map powering downstream sims.
+            - generic [ref=e410]:
+              - link "View Repo" [ref=e411] [cursor=pointer]:
+                - /url: https://github.com/yourusername/clippd
+              - link "View Landing Page" [ref=e412] [cursor=pointer]:
+                - /url: https://clippd.dev
+            - paragraph [ref=e413]: Seg+depth+plane → geometry map; toward multi-object tracking + simulation export.
+            - generic [ref=e414]:
+              - generic [ref=e415]: "Purpose:"
+              - text: Derive structured spatial context from plain video for causal reasoning.
+            - generic [ref=e416]:
+              - generic [ref=e417]: "How It Works:"
+              - text: Run segmentation + depth + plane fit → merge into geometry map accessible to downstream modules.
+            - generic [ref=e418]:
+              - generic [ref=e419]: "Roadmap:"
+              - text: Mapping ✓ · Multi-object tracking · Export to Tessellarity.
+          - button "Purpose" [ref=e420]:
+            - generic [ref=e421]: Purpose
+          - button "How It Works" [ref=e422]:
+            - generic [ref=e423]: How It Works
+          - button "Roadmap" [ref=e424]:
+            - generic [ref=e425]: Roadmap
+      - region "Xela Themes — world-class theme boilerplate" [ref=e426]:
+        - generic [ref=e427]:
+          - img [ref=e428]
+          - generic [ref=e429]:
+            - figure "Xela Themes teaser" [ref=e430]:
+              - generic [ref=e432]:
+                - generic [ref=e433]: HUD-clean palette
+                - generic [ref=e434]: deterministic shots
+                - generic [ref=e435]: 07 / 07
+                - generic [ref=e436]: xela
+              - list "Blueprint labels" [ref=e437]:
+                - listitem [ref=e438]:
+                  - generic [ref=e439]: Token System
+                - listitem [ref=e440]:
+                  - generic [ref=e441]: Scripted Shots
+                - listitem [ref=e442]:
+                  - generic [ref=e443]: Deterministic Windows
+                - listitem [ref=e444]:
+                  - generic [ref=e445]: CI Export
+            - generic [ref=e446]:
+              - generic [ref=e447]:
+                - text: "Status:"
+                - generic [ref=e448]: Active
+              - generic [ref=e449]:
+                - text: "Shots:"
+                - generic [ref=e450]: scripted
+          - generic [ref=e451]:
+            - heading "Xela Themes — world-class theme boilerplate" [level=2] [ref=e452]
+            - paragraph [ref=e453]:
+              - text: Fast iterate themes;
+              - strong [ref=e454]: XELA Shots
+              - text: opens Code, applies profiles, navigates canonical views, exports posters. Consistency > flash.
+            - list [ref=e455]:
+              - listitem [ref=e456]:
+                - generic [ref=e457]: "Problem:"
+                - text: Theme iteration slow & inconsistent artifacts.
+              - listitem [ref=e458]:
+                - generic [ref=e459]: "Breakthrough:"
+                - text: Scripted shots rig + token boilerplate.
+              - listitem [ref=e460]:
+                - generic [ref=e461]: "Proof:"
+                - text: Deterministic posters across variants.
+            - generic [ref=e462]:
+              - link "View Repo" [ref=e463] [cursor=pointer]:
+                - /url: https://github.com/yourusername/xela-themes
+              - link "View Landing Page" [ref=e464] [cursor=pointer]:
+                - /url: https://xela-themes.dev
+            - paragraph [ref=e465]: Theme tokens + scripted shots rig → consistent artifacts (service angle).
+            - generic [ref=e466]:
+              - generic [ref=e467]: "Purpose:"
+              - text: Ship high-fidelity editor themes fast with deterministic shot artifacts.
+            - generic [ref=e468]:
+              - generic [ref=e469]: "How It Works:"
+              - text: Boilerplate sets sane tokens/variants; scripted shots pipeline sizes windows, navigates fixtures, exports posters.
+            - generic [ref=e470]:
+              - generic [ref=e471]: "Roadmap:"
+              - text: Boilerplate ✓ · Shots rig ✓ · SaaS queue concept.
+          - button "Purpose" [ref=e472]:
+            - generic [ref=e473]: Purpose
+          - button "How It Works" [ref=e474]:
+            - generic [ref=e475]: How It Works
+          - button "Roadmap" [ref=e476]:
+            - generic [ref=e477]: Roadmap
+    - contentinfo [ref=e478]:
+      - generic [ref=e479]: © 2025 cybrdelic
+      - generic [ref=e480]:
+        - link "Unmute active" [ref=e481] [cursor=pointer]:
+          - /url: "#"
+        - text: •
+        - link "Reload active" [ref=e482] [cursor=pointer]:
+          - /url: "#"
+```
